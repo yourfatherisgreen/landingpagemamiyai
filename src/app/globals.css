@@ -2,25 +2,155 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+  --surface-muted: #f8fafc;
+  --emerald-deep: #064e3b;
+  --emerald-primary: #065f46;
+  --emerald-soft: #ecfdf5;
+  --emerald-mint: #d1fae5;
+  --emerald-border: #a7f3d0;
+  --amber-accent: #facc15;
+  --amber-hover: #eab308;
+  --amber-soft: #fffbeb;
+  --amber-border: #fcd34d;
+  --amber-light: #fde68a;
+  --slate-ink: #0f172a;
+  --slate-body: #475569;
+  --slate-border: #e2e8f0;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface-muted: var(--surface-muted);
+  --color-emerald-deep: var(--emerald-deep);
+  --color-emerald-primary: var(--emerald-primary);
+  --color-emerald-soft: var(--emerald-soft);
+  --color-emerald-mint: var(--emerald-mint);
+  --color-emerald-border: var(--emerald-border);
+  --color-amber-accent: var(--amber-accent);
+  --color-amber-hover: var(--amber-hover);
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-border: var(--amber-border);
+  --color-amber-light: var(--amber-light);
+  --color-slate-ink: var(--slate-ink);
+  --color-slate-body: var(--slate-body);
+  --color-slate-border: var(--slate-border);
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-merriweather), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  /* Antislop R-39: interactive pointer affordance in base layer */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* Antislop R-32: high-contrast visible focus indicator */
+  :focus-visible {
+    outline: 2px solid #eab308;
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Institutional WordPress card hover & thumbnail zoom */
+.wp-card {
+  transition:
+    transform 300ms var(--ease-editorial),
+    box-shadow 300ms var(--ease-editorial),
+    border-color 200ms ease-out;
+}
+
+.wp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.12);
+}
+
+.wp-card-img {
+  transition: transform 300ms var(--ease-editorial);
+}
+
+.wp-card:hover .wp-card-img {
+  transform: scale(1.03);
+}
+
+/* Filter & tab cross-fade (200ms) */
+@keyframes wpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wp-fade-in {
+  animation: wpFadeIn 200ms var(--ease-editorial) both;
+}
+
+/* Scroll reveal (play-once AOS pattern) */
+.wp-reveal {
+  transition:
+    opacity 520ms var(--ease-editorial),
+    transform 520ms var(--ease-editorial);
+}
+
+.wp-reveal[data-state="hidden"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.wp-reveal[data-state="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .wp-card:hover,
+  .wp-card:hover .wp-card-img {
+    transform: none;
+  }
+
+  .wp-reveal[data-state="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
