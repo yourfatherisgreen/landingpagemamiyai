@@ -55,96 +55,100 @@ export function SiteHeader() {
   };
 
   return (
-    <header
-      className={`sticky top-0 z-40 border-b bg-white/95 backdrop-blur-sm transition-[box-shadow,border-color] duration-200 ${
-        isScrolled
-          ? "border-slate-border shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
-          : "border-slate-border/70 shadow-none"
-      }`}
-    >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="flex min-w-0 items-center gap-3 rounded-lg py-1 transition-opacity hover:opacity-90"
-        >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-emerald-border bg-emerald-soft p-1">
-            <Image
-              src={siteConfig.logoSrc}
-              alt="Logo SMAS Mamiyai Al Ittihadiyah Medan"
-              width={36}
-              height={36}
-              className="h-9 w-9 object-contain"
-              priority
-            />
-          </span>
-          <span className="min-w-0">
-            <span className="block truncate text-sm font-bold leading-5 text-slate-ink sm:text-base">
-              {siteConfig.shortName}
-            </span>
-            <span className="block truncate text-xs leading-4 text-slate-body sm:text-sm">
-              {siteConfig.subName}
-            </span>
-          </span>
-        </Link>
-
-        <nav
-          aria-label="Navigasi utama"
-          className="hidden items-center gap-1 lg:flex"
-        >
-          {siteConfig.navLinks.map((item) => {
-            const active = isNavItemActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`inline-flex min-h-[40px] items-center rounded-full px-3.5 py-2 text-[13px] font-semibold tracking-[0.01em] transition-colors duration-150 ${
-                  active
-                    ? "bg-emerald-soft text-emerald-primary"
-                    : "text-slate-body hover:bg-surface-muted hover:text-slate-ink"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-2">
+    <>
+      <header
+        className={`sticky top-0 z-40 border-b bg-paper/95 backdrop-blur-sm transition-[box-shadow,border-color,background-color] duration-200 ${
+          isScrolled
+            ? "border-[var(--rule-strong)] bg-white/95 shadow-[0_4px_14px_rgba(10,54,41,0.08)]"
+            : "border-[var(--rule)] shadow-none"
+        }`}
+      >
+        <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Link
-            href={siteConfig.spmb.navbarCtaHref}
-            className="hidden min-h-[44px] items-center justify-center rounded-lg bg-amber-accent px-5 py-2.5 text-sm font-semibold text-slate-ink transition-colors duration-150 hover:bg-amber-hover sm:inline-flex"
+            href="/"
+            rel="home"
+            className="flex min-w-0 items-center gap-3 py-1 transition-opacity hover:opacity-85"
           >
-            {siteConfig.spmb.navbarCtaLabel}
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--rule)] bg-white p-1 sm:h-11 sm:w-11">
+              <Image
+                src={siteConfig.logoSrc}
+                alt="Logo SMAS Mamiyai Al Ittihadiyah Medan"
+                width={36}
+                height={36}
+                className="h-8 w-8 object-contain sm:h-9 sm:w-9"
+                priority
+              />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-semibold leading-5 tracking-[-0.015em] text-ink sm:text-base">
+                {siteConfig.shortName}
+              </span>
+              <span className="block truncate text-xs leading-4 text-ink-muted sm:text-[13px]">
+                {siteConfig.subName}
+              </span>
+            </span>
           </Link>
 
-          <button
-            ref={triggerRef}
-            type="button"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav-drawer"
-            onClick={() => setMobileMenuOpen(true)}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg border border-slate-border bg-white px-3 text-sm font-semibold text-slate-ink transition-colors hover:bg-surface-muted lg:hidden"
+          <nav
+            aria-label="Navigasi utama"
+            className="hidden items-center gap-6 lg:flex"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="h-5 w-5"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-            <span>Menu</span>
-          </button>
-        </div>
-      </div>
+            {siteConfig.navLinks.map((item) => {
+              const active = isNavItemActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative inline-flex min-h-[44px] items-center text-[15px] font-medium transition-colors duration-150 ${
+                    active
+                      ? "font-semibold text-forest after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-forest"
+                      : "text-ink-muted hover:text-ink"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
+          <div className="flex shrink-0 items-center gap-2.5">
+            <Link
+              href={siteConfig.spmb.navbarCtaHref}
+              className="ts-button hidden !min-h-[44px] !text-sm sm:inline-flex"
+            >
+              <span>{siteConfig.spmb.navbarCtaLabel}</span>
+            </Link>
+
+            <button
+              ref={triggerRef}
+              type="button"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              onClick={() => setMobileMenuOpen(true)}
+              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--rule-strong)] bg-white px-4 text-sm font-medium text-ink transition-colors hover:border-forest hover:text-forest lg:hidden"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                className="h-5 w-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 7h16M4 12h16M4 17h16"
+                />
+              </svg>
+              <span>Menu</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Rendered outside <header> so backdrop-blur never traps fixed positioning */}
       {mobileMenuOpen ? (
         <div
           className="fixed inset-0 z-50 lg:hidden"
@@ -154,13 +158,13 @@ export function SiteHeader() {
           id="mobile-nav-drawer"
         >
           <div
-            className="fixed inset-0 bg-slate-ink/50"
+            className="fixed inset-0 bg-forest-deep/60"
             onClick={closeMenu}
             aria-hidden="true"
           />
-          <div className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-border px-4 py-4">
-              <span className="font-serif text-base font-bold text-slate-ink">
+          <div className="wp-fade-in fixed inset-y-0 right-0 z-10 flex h-[100dvh] w-full max-w-xs flex-col bg-paper shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[var(--rule)] px-5 py-4">
+              <span className="text-base font-semibold tracking-[-0.015em] text-ink">
                 {siteConfig.shortName}
               </span>
               <button
@@ -168,14 +172,14 @@ export function SiteHeader() {
                 type="button"
                 onClick={closeMenu}
                 aria-label="Tutup menu navigasi"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-slate-border text-slate-ink transition-colors hover:bg-surface-muted"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--rule-strong)] bg-white text-ink transition-colors hover:border-forest"
               >
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.9"
                   className="h-5 w-5"
                 >
                   <path
@@ -189,7 +193,7 @@ export function SiteHeader() {
 
             <nav
               aria-label="Navigasi seluler"
-              className="flex flex-1 flex-col gap-1 overflow-y-auto p-4"
+              className="flex flex-1 flex-col gap-1 overflow-y-auto p-5"
             >
               {siteConfig.navLinks.map((item) => {
                 const active = isNavItemActive(item.href);
@@ -199,10 +203,10 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex min-h-[44px] items-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
+                    className={`flex min-h-[46px] items-center rounded-lg px-4 py-2.5 text-[15px] font-medium transition-colors ${
                       active
-                        ? "bg-emerald-soft text-emerald-primary"
-                        : "text-slate-ink hover:bg-surface-muted"
+                        ? "bg-forest text-ivory"
+                        : "text-ink hover:bg-paper-alt"
                     }`}
                   >
                     {item.label}
@@ -211,21 +215,21 @@ export function SiteHeader() {
               })}
             </nav>
 
-            <div className="border-t border-slate-border p-4">
+            <div className="border-t border-[var(--rule)] p-5">
               <Link
                 href={siteConfig.spmb.navbarCtaHref}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-amber-accent px-5 py-2.5 text-sm font-semibold text-slate-ink transition-colors hover:bg-amber-hover"
+                className="ts-button w-full"
               >
-                {siteConfig.spmb.navbarCtaLabel} 2027/2028
+                <span>{siteConfig.spmb.navbarCtaLabel} 2027/2028</span>
               </Link>
-              <p className="mt-3 text-center text-xs text-slate-body">
-                {siteConfig.operatingHours}
+              <p className="mt-3 text-center text-xs text-ink-muted">
+                {siteConfig.shortAddress}
               </p>
             </div>
           </div>
         </div>
       ) : null}
-    </header>
+    </>
   );
 }

@@ -62,24 +62,24 @@ export function ImageLightbox({
         }
       }}
       aria-label="Pratinjau foto kegiatan"
-      className="m-auto w-[min(92vw,860px)] rounded-2xl border border-slate-700 bg-slate-ink p-0 text-white backdrop:bg-slate-ink/80"
+      className="m-auto w-[min(92vw,860px)] rounded-xl border border-white/15 bg-forest-deep p-0 text-ivory backdrop:bg-forest-deep/85"
     >
-      <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3 sm:px-6">
-        <p className="text-xs font-semibold text-emerald-mint">
+      <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-6">
+        <p className="text-xs font-semibold text-mint">
           Foto {activeIndex + 1} dari {images.length}
         </p>
         <button
           type="button"
           onClick={onClose}
           aria-label="Tutup pratinjau foto"
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-slate-700 bg-slate-800 px-3 text-sm font-semibold text-white transition-colors hover:bg-slate-700"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/20 px-4 text-sm font-medium text-ivory transition-colors hover:bg-forest"
         >
           Tutup
         </button>
       </div>
 
       <div className="p-4 sm:p-6">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-900">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-black/30">
           <Image
             src={current.imageSrc}
             alt={current.imageAlt}
@@ -89,7 +89,7 @@ export function ImageLightbox({
           />
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-slate-200">
+        <p className="mt-4 text-sm leading-relaxed text-[#D7E6DF]">
           {current.caption}
         </p>
 
@@ -97,14 +97,14 @@ export function ImageLightbox({
           <button
             type="button"
             onClick={() => onNavigate(prevIndex)}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-700 bg-slate-800 px-4 text-sm font-semibold text-white transition-colors hover:bg-slate-700"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/20 px-5 text-sm font-medium text-ivory transition-colors hover:bg-forest"
           >
             Sebelumnya
           </button>
           <button
             type="button"
             onClick={() => onNavigate(nextIndex)}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-emerald-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-ink transition-colors hover:bg-gold-hover"
           >
             Berikutnya
           </button>

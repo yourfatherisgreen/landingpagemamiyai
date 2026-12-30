@@ -12,7 +12,9 @@ export interface ExtracurricularItem {
   schedule: string;
   coach: string;
   imageSrc: string;
+  secondaryImageSrc?: string;
   imageAlt: string;
+  orientation: "landscape" | "portrait";
 }
 
 export interface GalleryPhoto {
@@ -21,6 +23,7 @@ export interface GalleryPhoto {
   imageAlt: string;
   caption: string;
   category: Exclude<EkskulCategory, "Semua">;
+  orientation: "landscape" | "portrait";
 }
 
 export const extracurricularData = {
@@ -54,10 +57,11 @@ export const extracurricularData = {
       category: "Kepanduan & Karakter",
       description:
         "Siswa berlatih tali-temali, baris-berbaris, manajemen regu, dan kegiatan lapangan untuk membangun kemandirian. Latihan rutin juga membiasakan siswa sigap bekerja sama dan peduli pada lingkungan sekitar.",
-      schedule: "[ISI: Hari & Jam Latihan Pramuka]",
-      coach: "[ISI: Nama Pembina Pramuka]",
+      schedule: "Kamis, 15.30 - 17.00 WIB", // Data sementara
+      coach: "Madun", // Data sementara
       imageSrc: "/images/ekskul-pramuka.jpeg",
       imageAlt: "Anggota Pramuka SMAS Mamiyai berlatih keterampilan regu",
+      orientation: "landscape",
     },
     {
       slug: "futsal",
@@ -65,10 +69,12 @@ export const extracurricularData = {
       category: "Olahraga",
       description:
         "Latihan rutin mencakup pemanasan fisik, penguasaan bola, pola kerja sama tim, dan latih tanding persahabatan. Siswa dibiasakan menjaga kekompakan dan sportivitas di lapangan.",
-      schedule: "[ISI: Hari & Jam Latihan Futsal]",
-      coach: "[ISI: Nama Pembina Futsal]",
+      schedule: "Rabu, 15.00 - 16.30 WIB", // Data sementara
+      coach: "Coach Juanda Sinambela", // Data sementara
       imageSrc: "/images/ekskul-futsal-1.jpeg",
+      secondaryImageSrc: "/images/ekskul-futsal-2.jpeg",
       imageAlt: "Tim Futsal SMAS Mamiyai saat latihan rutin bersama",
+      orientation: "portrait",
     },
     {
       slug: "seni-tari",
@@ -76,10 +82,12 @@ export const extracurricularData = {
       category: "Seni & Budaya",
       description:
         "Siswa mempelajari gerak tari tradisional maupun kreasi untuk mengisi acara resmi sekolah. Setiap latihan mengasah kekompakan gerak, ekspresi, dan kecintaan pada budaya daerah.",
-      schedule: "[ISI: Hari & Jam Latihan Seni & Tari]",
-      coach: "[ISI: Nama Pembina Seni & Tari]",
-      imageSrc: "/images/ekskul-tari-1.jpeg",
+      schedule: "Jumat, 13.00 - 15.00 WIB", // Data sementara
+      coach: "virliza syahwa putri sofiandy, S.Pd", // Data sementara
+      imageSrc: "/images/ekskul-tari-3.jpeg",
+      secondaryImageSrc: "/images/ekskul-tari-1.jpeg",
       imageAlt: "Kelompok Seni & Tari SMAS Mamiyai tampil membawakan tari daerah",
+      orientation: "landscape",
     },
     {
       slug: "drama",
@@ -87,10 +95,11 @@ export const extracurricularData = {
       category: "Seni & Budaya",
       description:
         "Siswa berlatih olah vokal, membaca naskah, penghayatan peran, hingga pementasan teater bersama tim. Kegiatan ini melatih keberanian berbicara di depan umum dan kekompakan saat menyiapkan pertunjukan.",
-      schedule: "[ISI: Hari & Jam Latihan Drama]",
-      coach: "[ISI: Nama Pembina Drama]",
+      schedule: "Selasa, 15.30 - 17.00 WIB", // Data sementara
+      coach: "Mona Murnita Sari, S.Pd.", // Data sementara
       imageSrc: "/images/ekskul-drama.jpeg",
       imageAlt: "Anggota ekstrakurikuler Drama SMAS Mamiyai saat pementasan",
+      orientation: "landscape",
     },
   ] as ExtracurricularItem[],
   gallery: {
@@ -105,14 +114,17 @@ export const extracurricularData = {
         caption:
           "Anggota Pramuka merapikan barisan dan berlatih kerja sama regu saat latihan sore di halaman SMAS Mamiyai.",
         category: "Kepanduan & Karakter",
+        orientation: "landscape",
       },
       {
         id: "galeri-futsal",
         imageSrc: "/images/ekskul-futsal-2.jpeg",
-        imageAlt: "Tim Futsal SMAS Mamiyai melakukan pemanasan sebelum latih tanding",
+        imageAlt:
+          "Tim Futsal SMAS Mamiyai melakukan pemanasan sebelum latih tanding",
         caption:
-          "Tim Futsal SMAS Mamiyai melakukan pemanasan dan latihan umpan pendek sebelum sesi latih tanding.",
+          "Tim Futsal SMAS Mamiyai juara turnamen futsal antar sekolah",
         category: "Olahraga",
+        orientation: "portrait",
       },
       {
         id: "galeri-tari",
@@ -121,6 +133,7 @@ export const extracurricularData = {
         caption:
           "Kelompok Seni & Tari mematangkan kekompakan gerak menjelang penampilan pada acara peringatan hari besar di sekolah.",
         category: "Seni & Budaya",
+        orientation: "portrait",
       },
       {
         id: "galeri-drama",
@@ -129,6 +142,7 @@ export const extracurricularData = {
         caption:
           "Anggota ekstrakurikuler Drama berlatih dialog dan ekspresi panggung bersama pembina sebelum pementasan sekolah.",
         category: "Seni & Budaya",
+        orientation: "landscape",
       },
     ] as GalleryPhoto[],
   },

@@ -17,9 +17,8 @@ export const siteConfig = {
   accreditation: "Terakreditasi B",
   address: "Jl. Bromo No. 25, Kec. Medan Area, Kota Medan, Sumatera Utara",
   shortAddress: "Jl. Bromo No. 25, Medan Area",
-  operatingHours: "Senin-Sabtu, 07.15-15.00 WIB",
   logoSrc: "/images/logo.png",
-  brochurePdfHref: "/downloads/Brosur-SPMB-SMAS-Mamiyai-2027-2028.pdf",
+  brochurePdfHref: "/downloads/Brosur_SPMB_SMAS_Mamiyai_A4_Lipat3_V2.pdf",
   contact: {
     whatsappDisplay: "0882-0153-87274 (Ibu Julistati)",
     whatsappNumber: "62882015387274",

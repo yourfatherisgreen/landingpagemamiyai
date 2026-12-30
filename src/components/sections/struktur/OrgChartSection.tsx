@@ -5,75 +5,69 @@ export function OrgChartSection() {
   const { orgChart } = staffData;
 
   return (
-    <section className="border-t border-slate-border bg-white py-16 sm:py-20 lg:py-24">
+    <section className="border-t border-[var(--rule)] bg-paper py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-serif text-[clamp(1.5rem,3vw,2.125rem)] font-bold tracking-[-0.02em] text-slate-ink">
+            <h2 className="ts-title text-[clamp(1.75rem,3.2vw,2.75rem)] text-ink">
               {orgChart.headline}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-body sm:text-base">
+            <p className="mt-2.5 text-sm leading-[1.68] text-ink-muted sm:text-base">
               {orgChart.subheadline}
             </p>
           </div>
         </Reveal>
 
-        {/* Bagan Semantik Responsif */}
         <Reveal delayMs={100}>
-          <div className="mt-10 rounded-xl border border-slate-border bg-surface-muted p-6 sm:p-10">
+          <div className="mt-10 rounded-xl border border-[var(--rule)] bg-white p-6 sm:p-10">
             <div className="mx-auto flex max-w-4xl flex-col items-center">
-              {/* Level 1: Yayasan */}
-              <div className="w-full max-w-xs rounded-lg bg-slate-ink px-5 py-3.5 text-center text-sm font-bold text-white">
+              <div className="w-full max-w-xs rounded-lg bg-forest-deep px-5 py-3.5 text-center text-sm font-semibold text-ivory">
                 {orgChart.foundation}
               </div>
 
-              <div aria-hidden="true" className="h-6 w-px bg-slate-300" />
+              <div aria-hidden="true" className="h-6 w-px bg-[var(--rule-strong)]" />
 
-              {/* Level 2: Komite | Kepala Sekolah | Kepala TU */}
               <div className="grid w-full grid-cols-1 gap-3 md:grid-cols-3 md:items-center md:gap-4">
-                <div className="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-3.5 text-center text-sm font-semibold text-slate-body">
+                <div className="rounded-lg border border-dashed border-[var(--rule-strong)] bg-paper px-4 py-3.5 text-center text-sm font-medium text-ink-muted">
                   {orgChart.committee}
                 </div>
 
-                <div className="rounded-lg bg-emerald-primary px-5 py-4 text-center text-white">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-emerald-mint">
+                <div className="rounded-lg bg-forest px-5 py-4 text-center text-ivory">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-gold">
                     {orgChart.principal.role}
                   </p>
-                  <p className="mt-1 text-sm font-bold text-white">
+                  <p className="mt-1 text-sm font-semibold text-ivory">
                     {orgChart.principal.name}
                   </p>
                 </div>
 
-                <div className="rounded-lg border border-slate-border bg-white px-4 py-3.5 text-center text-sm font-semibold text-slate-ink">
+                <div className="rounded-lg border border-[var(--rule)] bg-paper px-4 py-3.5 text-center text-sm font-semibold text-ink">
                   {orgChart.headAdmin}
                 </div>
               </div>
 
-              <div aria-hidden="true" className="h-6 w-px bg-slate-300" />
+              <div aria-hidden="true" className="h-6 w-px bg-[var(--rule-strong)]" />
 
-              {/* Level 3: Wakil Kepala Sekolah */}
               <div className="grid w-full grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
                 {orgChart.vicePrincipals.map((title) => (
                   <div
                     key={title}
-                    className="rounded-lg border border-slate-border bg-white px-4 py-3.5 text-center text-sm font-semibold text-slate-ink"
+                    className="rounded-lg border border-[var(--rule)] bg-paper px-4 py-3.5 text-center text-sm font-semibold text-ink"
                   >
                     {title}
                   </div>
                 ))}
               </div>
 
-              <div aria-hidden="true" className="h-6 w-px bg-slate-300" />
+              <div aria-hidden="true" className="h-6 w-px bg-[var(--rule-strong)]" />
 
-              {/* Level 4: Dewan Guru, Wali Kelas, Guru BK & Pembina */}
-              <div className="w-full rounded-lg border border-emerald-border bg-emerald-soft px-5 py-4 text-center text-sm font-bold text-emerald-deep">
+              <div className="w-full rounded-lg border border-[var(--rule-strong)] bg-paper-alt px-5 py-4 text-center text-sm font-semibold text-forest">
                 {orgChart.teachersGroup}
               </div>
 
-              <div aria-hidden="true" className="h-6 w-px bg-slate-300" />
+              <div aria-hidden="true" className="h-6 w-px bg-[var(--rule-strong)]" />
 
-              {/* Level 5: Peserta Didik / OSIS */}
-              <div className="w-full rounded-lg border border-amber-border bg-amber-soft px-5 py-4 text-center text-sm font-bold text-slate-ink">
+              <div className="w-full rounded-lg border border-gold-rule bg-gold-wash px-5 py-4 text-center text-sm font-semibold text-ink">
                 {orgChart.studentsGroup}
               </div>
             </div>

@@ -1,0 +1,185 @@
+[
+  {
+    "id": "kepala-sekolah",
+    "name": "Julistati S.Pd",
+    "role": "Kepala Sekolah",
+    "focus": "Memimpin penyelenggaraan pendidikan, pembinaan mutu guru, dan komunikasi sekolah dengan orang tua serta yayasan.",
+    "initials": "KS",
+    "photoSrc": "/images/kepsek.JPG",
+    "group": "pimpinan"
+  },
+  {
+    "id": "mona-murnita-sari-s-pd",
+    "name": "Mona Murnita Sari, S.Pd.",
+    "role": "Wakasek Kurikulum",
+    "focus": "Mengatur jadwal pembelajaran, evaluasi akademik, dan pendampingan persiapan ujian siswa.",
+    "initials": "MM",
+    "photoSrc": "/images/staff/mona-murnita-sari-s-pd.jpeg",
+    "group": "pimpinan"
+  },
+  {
+    "id": "saniy-basiyroh-manulang-s-pd",
+    "name": "Saniy Basiyroh Manulang, S.Pd.",
+    "role": "Wakasek Kesiswaan",
+    "focus": "Membina kedisiplinan siswa, kegiatan OSIS, ekstrakurikuler, serta pembiasaan akhlak harian.",
+    "initials": "SB",
+    "photoSrc": "/images/staff/saniy-basiyroh-manulang-s-pd.jpeg",
+    "group": "pimpinan"
+  },
+  {
+    "id": "rennika-sasmila-ginting-a-md-ak",
+    "name": "Rennika sasmila Ginting, A. Md. Ak",
+    "role": "Wakasek Sarana",
+    "focus": "Mengatur sarana prasarana dan kebutuhan sekolah",
+    "initials": "RS",
+    "photoSrc": "/images/staff/rennika-sasmila-ginting-a-md-ak.jpeg",
+    "group": "pimpinan"
+  },
+  {
+    "id": "virliza-syahwa-putri-sofiandy-s-pd",
+    "name": "virliza syahwa putri sofiandy, S.Pd",
+    "role": "Bendahara",
+    "focus": "Bertanggungjawab mengelola keluar masuk keuangan sekolah",
+    "initials": "VS",
+    "photoSrc": "/images/staff/virliza-syahwa-putri-sofiandy-s-pd.jpeg",
+    "group": "pimpinan"
+  },
+  {
+    "id": "fini-yolanda-hasibuan-s-pd",
+    "name": "Fini Yolanda Hasibuan S.Pd",
+    "role": "Bimbingan Konseling",
+    "focus": "Memberikan bimbingan dan saran bagi murid yang membutuhkan. Serta menjaga kedisiplinan murid-murid",
+    "initials": "FY",
+    "photoSrc": "/images/staff/fini-yolanda-hasibuan-s-pd.jpeg",
+    "group": "pimpinan"
+  },
+  {
+    "id": "mona-murnita-sari-s-pd-2",
+    "name": "Mona Murnita Sari, S.Pd.",
+    "role": "Bahasa Indonesia",
+    "initials": "MM",
+    "photoSrc": "/images/staff/mona-murnita-sari-s-pd-2.jpeg",
+    "group": "guru"
+  },
+  {
+    "id": "saniy-basiyroh-manulang-s-pd-2",
+    "name": "Saniy Basiyroh Manulang, S.Pd",
+    "role": "Matematika",
+    "initials": "SB",
+    "photoSrc": "/images/staff/saniy-basiyroh-manulang-s-pd-2.jpeg",
+    "group": "guru"
+  },
+  {
+    "id": "rennika-sasmila-ginting-a-md-ak-2",
+    "name": "Rennika sasmila Ginting, A. Md. Ak",
+    "role": "Ekonomi",
+    "initials": "RS",
+    "photoSrc": "/images/staff/rennika-sasmila-ginting-a-md-ak-2.jpeg",
+    "group": "guru"
+  },
+  {
+    "id": "virliza-syahwa-putri-sofiandy-s-pd-2",
+    "name": "virliza syahwa putri sofiandy, S.Pd",
+    "role": "Seni Budaya",
+    "initials": "VS",
+    "photoSrc": "/images/staff/virliza-syahwa-putri-sofiandy-s-pd-2.jpeg",
+    "group": "guru"
+  },
+  {
+    "id": "fini-yolanda-hasibuan-s-pd-2",
+    "name": "Fini Yolanda Hasibuan S.Pd",
+    "role": "Konseling",
+    "initials": "FY",
+    "photoSrc": "/images/staff/fini-yolanda-hasibuan-s-pd-2.jpeg",
+    "group": "guru"
+  },
+  {
+    "id": "asmuddin-s-sos-i",
+    "name": "ASMUDDIN S.Sos.I",
+    "role": "Pendidikan Agama Islam",
+    "initials": "AS",
+    "photoSrc": "/images/staff/asmuddin-s-sos-i.jpeg",
+    "group": "guru"
+  },
+  {
+    "id": "rizal-efendi-s-pd-gr",
+    "name": "Rizal Efendi, S.Pd.Gr",
+    "role": "Bahasa Inggris",
+    "initials": "RE",
+    "photoSrc": "/images/staff/rizal-efendi-s-pd-gr.jpeg",
+    "group": "guru"
+  },
+  {
+    "id": "rustiar-effendi-harahap-s-pd",
+    "name": "Rustiar Effendi Harahap, S.Pd.",
+    "role": "Pendidikan Kewarganegaraan",
+    "initials": "RE",
+    "photoSrc": "/images/staff/rustiar-effendi-harahap-s-pd.jpg",
+    "group": "guru"
+  },
+  {
+    "id": "andi-zulkifli-tirta-s-pd",
+    "name": "Andi Zulkifli Tirta, S.Pd",
+    "role": "Sosiologi",
+    "initials": "AZ",
+    "photoSrc": "/images/staff/andi-zulkifli-tirta-s-pd.jpeg",
+    "group": "guru"
+  },
+    {
+    "id": "herawanto-dikromo-m-pd",
+    "name": "Herawanto dikromo M.Pd",
+    "role": "PJOK",
+    "initials": "HD",
+    "photoSrc": "/images/staff/herawanto-dikromo-m-pd.jpeg",
+    "group": "guru"
+  },
+  {
+    "id": "maisyaroh-rangkuti-s-pd",
+    "name": "Maisyaroh Rangkuti, S.Pd",
+    "role": "Kimia",
+    "initials": "MR",
+    "photoSrc": "/images/staff/maisyaroh-rangkuti-s-pd.jpeg",
+    "group": "guru"
+  },
+  {
+    "id": "melinda-wulandari-s-pd",
+    "name": "Melinda Wulandari, S.Pd",
+    "role": "Fisika",
+    "initials": "MW",
+    "photoSrc": "/images/staff/melinda-wulandari-s-pd.jpeg",
+    "group": "guru"
+  },
+  {
+    "id": "annisa-s-pd",
+    "name": "Annisa, S.Pd",
+    "role": "Biologi",
+    "initials": "AN",
+    "photoSrc": "/images/staff/annisa-s-pd.jpeg",
+    "group": "guru"
+  },
+  {
+    "id": "delviananda-harahap-s-pd",
+    "name": "Delviananda Harahap, S.Pd",
+    "role": "Matematika & Informatika",
+    "initials": "DH",
+    "photoSrc": "/images/staff/delviananda-harahap-s-pd.jpeg",
+    "group": "guru"
+  },
+  {
+    "id": "indri-yati-safitri-telaumbanua-s-pd",
+    "name": "Indri Yati Safitri Telaumbanua,  S.Pd",
+    "role": "Sejarah",
+    "initials": "IY",
+    "photoSrc": "/images/staff/indri-yati-safitri-telaumbanua-s-pd.jpeg",
+    "group": "guru"
+  },
+  {
+    "id": "yusnibar-dasrul-s-pd-gr",
+    "name": "Yusnibar dasrul S.Pd,Gr",
+    "role": "Geografi",
+    "initials": "YD",
+    "photoSrc": "/images/staff/yusnibar-dasrul-s-pd-gr.jpeg",
+    "group": "guru"
+  }
+
+]

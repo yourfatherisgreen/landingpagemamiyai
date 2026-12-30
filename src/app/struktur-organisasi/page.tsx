@@ -23,14 +23,14 @@ export default function StrukturOrganisasiPage() {
         subtitle={header.subtitle}
       />
 
-      <section className="bg-white py-16 sm:py-20 lg:py-24">
+      <section className="bg-paper py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="max-w-[65ch]">
-              <h2 className="font-serif text-[clamp(1.5rem,3vw,2.125rem)] font-bold leading-tight tracking-[-0.02em] text-slate-ink">
+            <div className="max-w-[58ch]">
+              <h2 className="ts-title text-[clamp(1.75rem,3.2vw,2.75rem)] text-ink">
                 {intro.headline}
               </h2>
-              <p className="mt-4 text-base leading-[1.75] text-slate-body">
+              <p className="mt-5 text-base leading-[1.72] text-ink-muted">
                 {intro.body}
               </p>
             </div>

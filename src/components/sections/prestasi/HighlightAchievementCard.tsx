@@ -8,35 +8,35 @@ export function HighlightAchievementCard() {
   return (
     <section
       id={highlight.id}
-      className="scroll-mt-24 bg-white py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-24 bg-paper py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <article className="overflow-hidden rounded-xl border border-amber-border bg-amber-soft p-6 sm:p-8 lg:p-10">
+          <article className="overflow-hidden rounded-xl border border-gold-rule bg-gold-wash p-6 sm:p-8 lg:p-10">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg border border-amber-border/80 bg-white">
+                <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-lg border border-gold-rule bg-white lg:mx-0">
                   <Image
                     src={highlight.imageSrc}
                     alt={highlight.imageAlt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
+                    sizes="(max-width: 1024px) 90vw, 36vw"
+                    className="object-contain object-center"
                   />
                 </div>
               </div>
 
               <div className="lg:col-span-7">
-                <span className="inline-flex rounded-full bg-amber-accent px-3.5 py-1 text-xs font-bold uppercase tracking-[0.05em] text-slate-ink">
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-forest">
                   {highlight.badge}
-                </span>
-                <h2 className="mt-4 font-serif text-[clamp(1.5rem,3vw,2.125rem)] font-bold leading-snug tracking-[-0.02em] text-slate-ink">
+                </p>
+                <h2 className="ts-title mt-3 text-[clamp(1.65rem,3vw,2.5rem)] text-ink">
                   {highlight.title}
                 </h2>
-                <p className="mt-4 text-base leading-[1.75] text-slate-body">
+                <p className="mt-4 text-base leading-[1.72] text-ink-muted">
                   {highlight.body}
                 </p>
-                <p className="mt-4 rounded-lg border border-amber-border/80 bg-white/80 px-4 py-2.5 text-xs font-medium text-slate-body">
+                <p className="mt-5 rounded-lg border border-gold-rule bg-white/80 px-4 py-2.5 text-xs font-medium text-ink-muted">
                   {highlight.note}
                 </p>
               </div>

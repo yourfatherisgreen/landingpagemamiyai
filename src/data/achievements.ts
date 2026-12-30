@@ -35,8 +35,8 @@ export const achievementsData = {
     badge: "Capaian Akademik",
     title: "Peraih Nilai TKA Terbaik SMAS Mamiyai Al Ittihadiyah",
     body: "Siswa SMAS Mamiyai Al Ittihadiyah mencatatkan hasil terbaik dalam Tes Kemampuan Akademik (TKA) melalui belajar rutin dan bimbingan guru mata pelajaran. Capaian ini menjadi bukti bahwa pendampingan kelas yang konsisten membantu siswa siap menghadapi evaluasi akademik.",
-    note: "[ISI: Nama siswa peraih nilai TKA terbaik dan tahun ajaran setelah dikonfirmasi sekolah]",
-    imageSrc: "/images/kegiatan-bersama-2.jpeg",
+    note: "Daftar 10 nama siswa/i peraih nilai rata rata TKA tertinggi di SMAS Mamiyai Al Itthihadiyah",
+    imageSrc: "/images/tka.jpeg",
     imageAlt: "Siswa SMAS Mamiyai Al Ittihadiyah dalam pembinaan akademik",
   },
   categories: [

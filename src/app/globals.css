@@ -1,59 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --surface-muted: #f8fafc;
-  --emerald-deep: #064e3b;
-  --emerald-primary: #065f46;
-  --emerald-soft: #ecfdf5;
-  --emerald-mint: #d1fae5;
-  --emerald-border: #a7f3d0;
-  --amber-accent: #facc15;
-  --amber-hover: #eab308;
-  --amber-soft: #fffbeb;
-  --amber-border: #fcd34d;
-  --amber-light: #fde68a;
-  --slate-ink: #0f172a;
-  --slate-body: #475569;
-  --slate-border: #e2e8f0;
+  --paper: #fbf9f1;
+  --paper-alt: #eef4f0;
+  --surface-white: #ffffff;
+  --ink: #1c2621;
+  --ink-muted: #4b5851;
+  --rule: rgba(28, 38, 33, 0.14);
+  --rule-strong: rgba(28, 38, 33, 0.24);
+  --forest: #0a3629;
+  --forest-mid: #14533d;
+  --forest-deep: #0b1f19;
+  --ivory: #fbf9f1;
+  --mint: #c7e3d7;
+  --gold: #facc15;
+  --gold-hover: #eab308;
+  --gold-wash: #fef9e3;
+  --gold-rule: #e5c76b;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --taste-gap-figtree: -0.015em;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface-muted: var(--surface-muted);
-  --color-emerald-deep: var(--emerald-deep);
-  --color-emerald-primary: var(--emerald-primary);
-  --color-emerald-soft: var(--emerald-soft);
-  --color-emerald-mint: var(--emerald-mint);
-  --color-emerald-border: var(--emerald-border);
-  --color-amber-accent: var(--amber-accent);
-  --color-amber-hover: var(--amber-hover);
-  --color-amber-soft: var(--amber-soft);
-  --color-amber-border: var(--amber-border);
-  --color-amber-light: var(--amber-light);
-  --color-slate-ink: var(--slate-ink);
-  --color-slate-body: var(--slate-body);
-  --color-slate-border: var(--slate-border);
-  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-merriweather), Georgia, serif;
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-surface-white: var(--surface-white);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-forest: var(--forest);
+  --color-forest-mid: var(--forest-mid);
+  --color-forest-deep: var(--forest-deep);
+  --color-ivory: var(--ivory);
+  --color-mint: var(--mint);
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+  --color-gold-wash: var(--gold-wash);
+  --color-gold-rule: var(--gold-rule);
+  --font-sans: var(--font-figtree), "Figtree", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: var(--paper);
+    color: var(--ink);
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans);
     overflow-x: clip;
   }
 
-  /* Antislop R-39: interactive pointer affordance in base layer */
+  /* Antislop R-39: pointer affordance on all interactive controls */
   a[href],
   button:not(:disabled),
   summary,
@@ -73,11 +73,193 @@
   /* Antislop R-32: high-contrast visible focus indicator */
   :focus-visible {
     outline: 2px solid #eab308;
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 }
 
-/* Institutional WordPress card hover & thumbnail zoom */
+/* Taste Skill 2.6 Typography */
+.ts-title {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: var(--taste-gap-figtree);
+  line-height: 1.07;
+  text-wrap: balance;
+}
+
+/* Taste Skill 2.6 Architectural Button (.ts-button radial invert) */
+.ts-button {
+  --ts-fill: var(--button-color, var(--gold));
+  --ts-label: var(--button-text, var(--ink));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 2.75rem;
+  min-block-size: 3rem;
+  padding: 0.72em 1.45em;
+  appearance: none;
+  border: 0;
+  border-radius: 9999px;
+  color: var(--ts-label);
+  background: var(--ts-fill);
+  text-decoration: none;
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  touch-action: manipulation;
+}
+
+.ts-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px var(--ts-fill);
+  transition: box-shadow 180ms ease-out;
+}
+
+.ts-button-forest {
+  --button-color: var(--forest);
+  --button-text: var(--ivory);
+}
+
+.ts-button-ivory {
+  --button-color: var(--ivory);
+  --button-text: var(--forest);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-button:not(:disabled, [aria-disabled="true"]):hover::before {
+    box-shadow:
+      inset 0 0 0 2px var(--ts-fill),
+      inset 0 0 0 3px var(--ts-label);
+  }
+}
+
+@supports (background-clip: text) and (-webkit-text-fill-color: transparent) {
+  @media screen and (forced-colors: none) and (hover: hover) and (pointer: fine) {
+    .ts-button:not(:disabled, [aria-disabled="true"]):has(> span:only-child) {
+      padding: 0;
+      background-image: radial-gradient(
+        closest-side,
+        var(--ts-label) 100%,
+        transparent 100%
+      );
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 0% 0%;
+      transition: background-size 240ms cubic-bezier(0.36, 0.1, 0.17, 1);
+    }
+
+    .ts-button:not(:disabled, [aria-disabled="true"]):has(> span:only-child)
+      > span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-block-size: inherit;
+      padding: 0.72em 1.45em;
+      pointer-events: none;
+      background-color: var(--ts-label);
+      background-image: radial-gradient(
+        closest-side,
+        var(--ts-fill) 100%,
+        transparent 100%
+      );
+      background-repeat: no-repeat;
+      background-size: inherit;
+      background-position: inherit;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .ts-button:not(:disabled, [aria-disabled="true"]):has(
+        > span:only-child
+      ):hover {
+      background-size: 146% 146%;
+    }
+  }
+}
+
+/* Taste Skill 2.6 Threshold Opening Grid */
+.ts-threshold {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(1.25rem, 3.6vw, 4.5rem);
+  padding-inline: var(--space);
+  padding-block-start: clamp(2rem, 4vw, 3.5rem);
+  padding-block-end: clamp(3.5rem, 5.5vw, 5.5rem);
+  gap: clamp(1.25rem, 2.2vw, 2.75rem);
+  align-items: end;
+  grid-template-columns: auto minmax(260px, 1fr) minmax(0, 1.65fr);
+  grid-template-areas:
+    "jamb context work"
+    "jamb action work";
+  background-color: var(--forest);
+  color: var(--ivory);
+}
+
+.ts-threshold > * {
+  min-inline-size: 0;
+}
+
+.ts-threshold-jamb {
+  grid-area: jamb;
+  writing-mode: vertical-rl;
+  transform: rotate(0.5turn);
+  align-self: end;
+  font-size: clamp(1.75rem, min(4.2vw, 7svh), 4.25rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ivory);
+  white-space: nowrap;
+}
+
+.ts-threshold-context {
+  grid-area: context;
+  align-self: end;
+}
+
+.ts-threshold-action {
+  grid-area: action;
+  align-self: start;
+}
+
+.ts-threshold-work {
+  grid-area: work;
+  align-self: stretch;
+}
+
+@media (max-width: 960px) {
+  .ts-threshold {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "jamb"
+      "context"
+      "action"
+      "work";
+    padding-block-start: 2rem;
+    padding-block-end: 3.5rem;
+  }
+
+  .ts-threshold-jamb {
+    writing-mode: horizontal-tb;
+    transform: none;
+    align-self: start;
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
+    white-space: normal;
+  }
+}
+
+/* Institutional WordPress card hover & slow zoom */
 .wp-card {
   transition:
     transform 300ms var(--ease-editorial),
@@ -87,11 +269,11 @@
 
 .wp-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 14px 32px -10px rgba(10, 54, 41, 0.14);
 }
 
 .wp-card-img {
-  transition: transform 300ms var(--ease-editorial);
+  transition: transform 360ms var(--ease-editorial);
 }
 
 .wp-card:hover .wp-card-img {
@@ -114,11 +296,11 @@
   animation: wpFadeIn 200ms var(--ease-editorial) both;
 }
 
-/* Scroll reveal (play-once AOS pattern) */
+/* Play-once AOS scroll reveal */
 .wp-reveal {
   transition:
-    opacity 520ms var(--ease-editorial),
-    transform 520ms var(--ease-editorial);
+    opacity 540ms var(--ease-editorial),
+    transform 540ms var(--ease-editorial);
 }
 
 .wp-reveal[data-state="hidden"] {

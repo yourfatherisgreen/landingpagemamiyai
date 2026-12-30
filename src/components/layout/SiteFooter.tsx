@@ -4,13 +4,13 @@ import { siteConfig } from "@/data/site";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-slate-ink text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 border-b border-slate-800 pb-12 lg:grid-cols-12 lg:gap-8">
+    <footer className="bg-forest-deep text-[#D7E6DF]">
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-12 lg:grid-cols-12 lg:gap-8">
           {/* Kolom 1: Identitas Sekolah */}
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white p-1">
+            <div className="flex items-center gap-3.5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-paper p-1.5">
                 <Image
                   src={siteConfig.logoSrc}
                   alt="Logo SMAS Mamiyai Al Ittihadiyah Medan"
@@ -20,34 +20,33 @@ export function SiteFooter() {
                 />
               </span>
               <div>
-                <h2 className="text-sm font-semibold uppercase tracking-[0.04em] text-slate-50">
+                <h2 className="text-base font-semibold tracking-[-0.01em] text-ivory">
                   {siteConfig.name}
                 </h2>
-                <p className="text-xs text-emerald-mint">
-                  {siteConfig.accreditation}
-                </p>
+                <p className="text-xs text-mint">{siteConfig.accreditation}</p>
               </div>
             </div>
 
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
+            <p className="mt-5 max-w-md text-sm leading-[1.7] text-[#D7E6DF]">
               {siteConfig.footer.description}
             </p>
 
-            <div className="mt-5 space-y-1.5 text-sm text-slate-300">
+            <div className="mt-6 border-t border-white/10 pt-5 text-sm text-[#D7E6DF]">
               <p>{siteConfig.address}</p>
-              <p>Jam Operasional: {siteConfig.operatingHours}</p>
             </div>
           </div>
 
-          {/* Kolom 2: Quick Links */}
+          {/* Kolom 2: Navigasi Cepat */}
           <div className="lg:col-span-3">
-            <h3 className="text-base font-bold text-slate-50">Quick Links</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <h3 className="text-sm font-semibold uppercase tracking-[0.06em] text-ivory">
+              Halaman Sekolah
+            </h3>
+            <ul className="mt-4 space-y-2 text-sm">
               {siteConfig.footer.quickLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-[32px] items-center text-slate-300 transition-colors hover:text-white hover:underline underline-offset-4"
+                    className="inline-flex min-h-[36px] items-center text-[#D7E6DF] underline-offset-4 transition-colors hover:text-gold hover:underline"
                   >
                     {item.label}
                   </Link>
@@ -58,16 +57,16 @@ export function SiteFooter() {
 
           {/* Kolom 3: Kontak & Embed Google Maps */}
           <div className="lg:col-span-4">
-            <h3 className="text-base font-bold text-slate-50">
-              Kontak Panitia SPMB
+            <h3 className="text-sm font-semibold uppercase tracking-[0.06em] text-ivory">
+              Kontak Panitia & Lokasi
             </h3>
-            <ul className="mt-4 space-y-1.5 text-sm text-slate-300">
+            <ul className="mt-4 space-y-1.5 text-sm text-[#D7E6DF]">
               <li>
                 <a
                   href={siteConfig.contact.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-white hover:underline underline-offset-4"
+                  className="underline-offset-4 transition-colors hover:text-gold hover:underline"
                 >
                   WA: {siteConfig.contact.whatsappDisplay}
                 </a>
@@ -77,9 +76,9 @@ export function SiteFooter() {
                   href={siteConfig.contact.instagramHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-white hover:underline underline-offset-4"
+                  className="underline-offset-4 transition-colors hover:text-gold hover:underline"
                 >
-                  IG: {siteConfig.contact.instagramHandle}
+                  Instagram: {siteConfig.contact.instagramHandle}
                 </a>
               </li>
               <li>
@@ -87,15 +86,15 @@ export function SiteFooter() {
                   href={siteConfig.contact.tiktokHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-white hover:underline underline-offset-4"
+                  className="underline-offset-4 transition-colors hover:text-gold hover:underline"
                 >
                   TikTok: {siteConfig.contact.tiktokHandle}
                 </a>
               </li>
             </ul>
 
-            <div className="mt-4">
-              <div className="aspect-[16/9] w-full overflow-hidden rounded-lg border border-slate-700 bg-slate-800">
+            <div className="mt-5">
+              <div className="aspect-[16/9] w-full overflow-hidden rounded-lg border border-white/15 bg-forest">
                 <iframe
                   src={siteConfig.maps.embedUrl}
                   title={siteConfig.maps.iframeTitle}
@@ -110,7 +109,7 @@ export function SiteFooter() {
                 href={siteConfig.maps.externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex min-h-[36px] items-center text-xs font-semibold text-emerald-mint underline-offset-4 transition-colors hover:text-white hover:underline"
+                className="mt-2.5 inline-flex min-h-[36px] items-center text-xs font-semibold text-gold underline-offset-4 transition-colors hover:text-ivory hover:underline"
               >
                 Buka di Google Maps ({siteConfig.shortAddress})
               </a>
@@ -118,7 +117,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="pt-6 text-xs text-slate-400 sm:flex sm:items-center sm:justify-between">
+        <div className="pt-6 text-xs text-mint/80 sm:flex sm:items-center sm:justify-between">
           <p>&copy; {siteConfig.footer.copyright}</p>
           <p className="mt-2 sm:mt-0">{siteConfig.shortAddress}</p>
         </div>

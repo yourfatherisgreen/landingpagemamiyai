@@ -1,44 +1,49 @@
 import type { Metadata } from "next";
-import { Merriweather, Plus_Jakarta_Sans } from "next/font/google";
+import { Figtree } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { TopUtilityBar } from "@/components/layout/TopUtilityBar";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
-const merriweather = Merriweather({
-  variable: "--font-merriweather",
-  subsets: ["latin"],
-  weight: ["700"],
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://smasmamiyaialittihadiyah.sch.id"),
   title: {
     default: `${siteConfig.name} | SPMB T.A. 2027/2028`,
     template: `%s | ${siteConfig.shortName}`,
   },
   description:
     "Website resmi SMAS Mamiyai Al Ittihadiyah Medan di Jl. Bromo No. 25, Kec. Medan Area. Informasi profil sekolah, ekstrakurikuler, pendidik, prestasi siswa, dan pendaftaran SPMB T.A. 2027/2028.",
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} | SPMB T.A. 2027/2028`,
+    description:
+      "Sekolah Menengah Atas Islami di Jl. Bromo No. 25, Medan Area. Pendaftaran Siswa Baru T.A. 2027/2028 dibuka.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} | SPMB T.A. 2027/2028`,
+    description:
+      "Sekolah Menengah Atas Islami di Jl. Bromo No. 25, Medan Area. Pendaftaran Siswa Baru T.A. 2027/2028 dibuka.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="id"
-      className={`${merriweather.variable} ${plusJakartaSans.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+    <html lang="id" className={`${figtree.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <a
           href="#konten-utama"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-emerald-deep focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ivory"
         >
           Langsung ke konten utama
         </a>

@@ -1,3 +1,5 @@
+import staffMembers from "./staff-members.json";
+
 export type StaffTabId = "pimpinan" | "guru" | "tu";
 
 export interface StaffMember {
@@ -6,6 +8,7 @@ export interface StaffMember {
   role: string;
   focus?: string;
   initials: string;
+  photoSrc?: string; // Contoh: "/images/staff/kepala-sekolah.jpg"
   group: StaffTabId;
 }
 
@@ -33,44 +36,7 @@ export const staffData = {
       guru: "Daftar nama lengkap Dewan Guru beserta mata pelajaran yang diampu sedang dalam tahap pemutakhiran data resmi dari pihak sekolah.",
       tu: "Daftar nama Staf Tata Usaha dan layanan administrasi sedang dalam tahap pemutakhiran data resmi dari pihak sekolah.",
     },
-    members: [
-      {
-        id: "kepala-sekolah",
-        name: "[ISI: Nama Kepala Sekolah]",
-        role: "Kepala Sekolah",
-        focus:
-          "Memimpin penyelenggaraan pendidikan, pembinaan mutu guru, dan komunikasi sekolah dengan orang tua serta yayasan.",
-        initials: "KS",
-        group: "pimpinan",
-      },
-      {
-        id: "wakasek-kurikulum",
-        name: "[ISI: Nama Wakasek Kurikulum]",
-        role: "Wakasek Kurikulum",
-        focus:
-          "Mengatur jadwal pembelajaran, evaluasi akademik, dan pendampingan persiapan ujian siswa.",
-        initials: "WK",
-        group: "pimpinan",
-      },
-      {
-        id: "wakasek-kesiswaan",
-        name: "[ISI: Nama Wakasek Kesiswaan]",
-        role: "Wakasek Kesiswaan",
-        focus:
-          "Membina kedisiplinan siswa, kegiatan OSIS, ekstrakurikuler, serta pembiasaan akhlak harian.",
-        initials: "WS",
-        group: "pimpinan",
-      },
-      {
-        id: "wakasek-sarana",
-        name: "[ISI: Nama Wakasek Sarana / Humas]",
-        role: "[ISI: Jabatan Resmi Wakasek]",
-        focus:
-          "[ISI: 1 baris fokus peran pengelolaan sarana atau hubungan masyarakat sesuai struktur resmi sekolah]",
-        initials: "WH",
-        group: "pimpinan",
-      },
-    ] as StaffMember[],
+    members: staffMembers as StaffMember[],
   },
   orgChart: {
     headline: "Bagan Struktur Organisasi Sekolah",
@@ -80,7 +46,7 @@ export const staffData = {
     committee: "Komite Sekolah",
     principal: {
       role: "Kepala Sekolah",
-      name: "[ISI: Nama Kepala Sekolah]",
+      name: "Julistati, S.Pd.",
     },
     headAdmin: "Kepala Tata Usaha",
     vicePrincipals: [

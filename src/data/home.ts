@@ -1,3 +1,5 @@
+import kegiatanItems from "./kegiatan.json";
+
 export interface PillarItem {
   id: string;
   title: string;
@@ -16,6 +18,7 @@ export interface NewsItem {
   title: string;
   summary: string;
   imageSrc: string;
+  images?: string[];
   imageAlt: string;
   href: string;
   linkLabel: string;
@@ -128,47 +131,7 @@ export const homeData = {
     subheadline:
       "Catatan aktivitas harian, pembinaan akademik, dan agenda siswa di lingkungan SMAS Mamiyai Al Ittihadiyah.",
     instagramCtaLabel: "Lihat kegiatan harian di @osissmas_mamiyai",
-    items: [
-      {
-        id: "tka-terbaik",
-        category: "Akademik",
-        date: "[ISI: Tanggal Publikasi]",
-        title: "Apresiasi Peraih Nilai TKA Terbaik SMAS Mamiyai Al Ittihadiyah",
-        summary:
-          "Sekolah memberikan apresiasi kepada siswa yang meraih nilai Tes Kemampuan Akademik (TKA) terbaik pada tahun ajaran berjalan. Capaian ini lahir dari latihan rutin di kelas serta pendampingan langsung dari guru mata pelajaran.",
-        imageSrc: "/images/kegiatan-bersama-2.jpeg",
-        imageAlt: "Kegiatan apresiasi akademik siswa SMAS Mamiyai Al Ittihadiyah",
-        href: "/prestasi#highlight-tka",
-        linkLabel: "Lihat catatan prestasi",
-      },
-      {
-        id: "mpls-ibadah",
-        category: "Kegiatan Sekolah",
-        date: "[ISI: Tanggal Publikasi]",
-        title:
-          "Pengenalan Lingkungan Sekolah (MPLS) dan Pembiasaan Ibadah Siswa Baru",
-        summary:
-          "Siswa baru mengikuti rangkaian MPLS untuk mengenal guru, tata tertib sekolah, serta pilihan ekstrakurikuler yang tersedia. Kegiatan diisi dengan pembinaan karakter Islami dan pengenalan budaya belajar di SMAS Mamiyai.",
-        imageSrc: "/images/kegiatan-bersama-3.jpeg",
-        imageAlt:
-          "Kegiatan pengenalan lingkungan sekolah dan kebersamaan siswa SMAS Mamiyai",
-        href: "/ekstrakurikuler",
-        linkLabel: "Lihat kegiatan siswa",
-      },
-      {
-        id: "spmb-gelombang-1",
-        category: "SPMB 2027/2028",
-        date: "[ISI: Tanggal Publikasi]",
-        title:
-          "Pendaftaran Siswa Baru Gelombang 1 T.A. 2027/2028 Resmi Dibuka",
-        summary:
-          "Orang tua dan calon siswa kelas X kini sudah dapat mendaftar melalui formulir online maupun langsung di sekolah. Sepuluh pendaftar pertama pada Gelombang 1 berhak mendapatkan promo bebas SPP selama 1 bulan.",
-        imageSrc: "/images/hero-sekolah.jpeg",
-        imageAlt: "Halaman depan SMAS Mamiyai Al Ittihadiyah Medan",
-        href: "/#spmb",
-        linkLabel: "Lihat alur pendaftaran",
-      },
-    ] as NewsItem[],
+    items: kegiatanItems as NewsItem[],
   },
   spmbSection: {
     headline: "Alur Pendaftaran SPMB T.A. 2027/2028",
@@ -195,10 +158,12 @@ export const homeData = {
       },
     ] as RegistrationStep[],
     requirements: [
-      "Fotokopi Ijazah / Surat Keterangan Lulus (SKL) SMP/MTs sederajat: [ISI: Jumlah lembar]",
-      "Fotokopi Kartu Keluarga (KK) dan Akta Kelahiran: [ISI: Jumlah lembar]",
-      "Pas foto terbaru calon siswa: [ISI: Ukuran dan jumlah lembar]",
-      "[ISI: Berkas tambahan jika ada, misal fotokopi KIP/rapor]",
+      "Fotocopy SKHU/SKL (Legalisir)",
+      "Fotocopy Kartu Keluarga",
+      "Fotocopy Akte Kelahiran (Bila Ada)",
+      "Pas Foto 3 × 4 = 3 Lembar, dan 2 × 3 = 3 Lembar",
+      "Mengisi Formulir Pendaftaran",
+      "Semua persyaratan dimasukkan ke dalam map",
     ],
     qrCaption:
       "Pindai QR Code di samping untuk langsung membuka formulir pendaftaran online SPMB 2027/2028 dari ponsel Anda.",

@@ -31,17 +31,17 @@ export function FilterChips<T extends string>({
             type="button"
             aria-pressed={isActive}
             onClick={() => onChange(option)}
-            className={`inline-flex min-h-[44px] items-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-150 ${
+            className={`inline-flex min-h-[44px] items-center rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-150 ${
               isActive
-                ? "border-emerald-primary bg-emerald-primary text-white"
-                : "border-slate-border bg-white text-slate-body hover:border-emerald-primary hover:text-emerald-primary"
+                ? "border-forest bg-forest text-ivory"
+                : "border-[var(--rule-strong)] bg-white text-ink-muted hover:border-forest hover:text-forest"
             }`}
           >
             <span>{option}</span>
             {typeof count === "number" ? (
               <span
                 className={`ml-1.5 text-xs ${
-                  isActive ? "text-emerald-mint" : "text-slate-body"
+                  isActive ? "text-mint" : "text-ink-muted"
                 }`}
               >
                 ({count})

@@ -7,8 +7,8 @@ function PillarIcon({ id }: { id: string }) {
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: "currentColor",
-    strokeWidth: "1.8",
-    className: "h-5 w-5 text-emerald-primary",
+    strokeWidth: "1.7",
+    className: "h-5 w-5 text-forest",
   };
 
   switch (id) {
@@ -60,31 +60,29 @@ export function FourPillarsBar() {
   return (
     <section
       aria-label="Empat pilar identitas sekolah"
-      className="relative z-10 -mt-12 pb-16 sm:-mt-16 sm:pb-20"
+      className="relative z-10 -mt-10 pb-16 sm:-mt-12 sm:pb-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 divide-y divide-slate-border overflow-hidden rounded-xl border border-slate-border bg-white shadow-[0_12px_32px_-10px_rgba(15,23,42,0.12)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <div className="grid grid-cols-1 divide-y divide-[var(--rule)] overflow-hidden rounded-xl border border-[var(--rule)] bg-white shadow-[0_14px_34px_-12px_rgba(10,54,41,0.14)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {homeData.pillars.map((pillar, index) => (
             <Reveal
               key={pillar.id}
               delayMs={index * 85}
               className={`p-6 sm:p-7 ${
                 index >= 2
-                  ? "sm:border-t sm:border-slate-border lg:border-t-0"
+                  ? "sm:border-t sm:border-[var(--rule)] lg:border-t-0"
                   : ""
               } ${
                 index % 2 === 1
-                  ? "sm:border-l sm:border-slate-border lg:border-l-0"
+                  ? "sm:border-l sm:border-[var(--rule)] lg:border-l-0"
                   : ""
               }`}
             >
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-soft">
-                <PillarIcon id={pillar.id} />
-              </div>
-              <h2 className="mt-4 text-base font-bold leading-snug text-slate-ink">
+              <PillarIcon id={pillar.id} />
+              <h2 className="mt-4 text-base font-semibold leading-snug tracking-[-0.01em] text-ink">
                 {pillar.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-body">
+              <p className="mt-2 text-sm leading-[1.65] text-ink-muted">
                 {pillar.description}
               </p>
             </Reveal>
