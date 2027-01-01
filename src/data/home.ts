@@ -45,7 +45,7 @@ export const homeData = {
       label: "Lihat Alur Pendaftaran",
       href: "/#spmb",
     },
-    imageSrc: "/images/hero-banner.png",
+    imageSrc: "/images/hero_banner.png",
     imageAlt:
       "Banner resmi SPMB SMAS Mamiyai Al Ittihadiyah Medan Tahun Ajaran 2027-2028",
   },

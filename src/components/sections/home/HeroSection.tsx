@@ -11,7 +11,7 @@ export function HeroSection() {
       {/* Full-bleed background image keeping natural colors on the right and fading cleanly into #0A3629 on the left */}
       <div className="pointer-events-none absolute inset-0">
         <Image
-          src="/images/hero-banner.png"
+          src="/images/hero_banner.png"
           alt={hero.imageAlt}
           fill
           priority
