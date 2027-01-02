@@ -83,7 +83,7 @@ export const homeData = {
     body: "Memilih SMA berarti memilih lingkungan tempat anak menghabiskan sebagian besar harinya selama tiga tahun ke depan. Di Jl. Bromo No. 25, kegiatan belajar SMAS Mamiyai Al Ittihadiyah berjalan dari pukul 07.15 hingga 15.00 WIB dengan suasana yang tertib dan kekeluargaan. Guru mengenal karakter siswanya secara langsung, berkomunikasi terbuka dengan orang tua, dan membiasakan siswa disiplin dalam ibadah maupun pelajaran.",
     quote:
       "Kami ingin orang tua merasa tenang saat melepas anaknya berangkat ke sekolah setiap pagi. Tugas kami di Mamiyai adalah mendampingi mereka belajar dengan sungguh-sungguh, menjaga adabnya, dan memastikan mereka siap melangkah ke jenjang berikutnya.",
-    principalName: "[ISI: Nama Kepala Sekolah]",
+    principalName: "Julistati S.pd",
     principalTitle: "Kepala SMAS Mamiyai Al Ittihadiyah Medan",
     imageSrc: "/images/kegiatan-bersama-1.jpeg",
     imageAlt:

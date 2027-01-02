@@ -68,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <TopUtilityBar />
         <SiteHeader />
-        <main id="konten-utama" className="flex-1">
+        <main id="konten-utama" className="min-w-0 flex-1 overflow-x-clip">
           {children}
         </main>
         <SiteFooter />

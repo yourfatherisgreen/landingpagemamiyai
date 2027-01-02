@@ -299,7 +299,7 @@ function LatestNewsCarousel({
   };
 
   return (
-    <div className="mt-10">
+    <div className="mt-10 min-w-0 overflow-hidden">
       <Swiper
         modules={[Autoplay, A11y]}
         onSwiper={(swiper) => {
@@ -381,36 +381,41 @@ function LatestNewsCarousel({
 
       {items.length > 1 ? (
         <div className="mt-6 flex items-center justify-between gap-4">
-          <div
-            className="flex items-center gap-2"
-            aria-label="Indikator slide kegiatan"
-          >
-            {items.map((item, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-label={`Lihat kegiatan ${idx + 1}: ${item.title}`}
-                  aria-current={isActive ? "true" : undefined}
-                  onClick={() => {
-                    if (canLoop) {
-                      swiperRef.current?.slideToLoop(idx);
-                    } else {
-                      swiperRef.current?.slideTo(idx);
-                    }
-                  }}
-                  className={`h-2.5 rounded-full transition-all duration-300 ${
-                    isActive
-                      ? "w-7 bg-forest"
-                      : "w-2.5 bg-[var(--rule-strong)] hover:bg-forest/50"
-                  }`}
-                />
-              );
-            })}
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-semibold text-ink-muted sm:hidden">
+              Kegiatan {activeIndex + 1} dari {items.length}
+            </p>
+            <div
+              className="hidden flex-wrap items-center gap-2 sm:flex"
+              aria-label="Indikator slide kegiatan"
+            >
+              {items.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-label={`Lihat kegiatan ${idx + 1}: ${item.title}`}
+                    aria-current={isActive ? "true" : undefined}
+                    onClick={() => {
+                      if (canLoop) {
+                        swiperRef.current?.slideToLoop(idx);
+                      } else {
+                        swiperRef.current?.slideTo(idx);
+                      }
+                    }}
+                    className={`h-2.5 rounded-full transition-all duration-300 ${
+                      isActive
+                        ? "w-7 bg-forest"
+                        : "w-2.5 bg-[var(--rule-strong)] hover:bg-forest/50"
+                    }`}
+                  />
+                );
+              })}
+            </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               aria-label="Kegiatan sebelumnya"
@@ -476,7 +481,7 @@ export function LatestNewsSection() {
   return (
     <section
       id="kabar"
-      className="scroll-mt-24 border-t border-[var(--rule)] bg-paper-alt py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-24 overflow-x-clip border-t border-[var(--rule)] bg-paper-alt py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -490,10 +495,10 @@ export function LatestNewsSection() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
               <Link
                 href="/kegiatan"
-                className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-forest px-5 py-2 text-sm font-semibold text-ivory transition-colors duration-150 hover:bg-forest-mid"
+                className="inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full bg-forest px-5 py-2 text-center text-sm font-semibold text-ivory transition-colors duration-150 hover:bg-forest-mid"
               >
                 Lihat Semua Kegiatan ({items.length})
               </Link>
@@ -501,7 +506,7 @@ export function LatestNewsSection() {
                 href={siteConfig.contact.instagramHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full border border-[var(--rule-strong)] bg-white px-5 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-forest hover:text-forest"
+                className="inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full border border-[var(--rule-strong)] bg-white px-5 py-2 text-center text-sm font-medium text-ink transition-colors duration-150 hover:border-forest hover:text-forest"
               >
                 {news.instagramCtaLabel}
               </a>

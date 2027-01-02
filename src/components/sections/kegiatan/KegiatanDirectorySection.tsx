@@ -350,7 +350,7 @@ export function KegiatanDirectorySection() {
                 href={siteConfig.contact.instagramHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full border border-[var(--rule-strong)] bg-white px-5 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-forest hover:text-forest"
+                className="inline-flex min-h-[44px] max-w-full items-center justify-center rounded-full border border-[var(--rule-strong)] bg-white px-5 py-2 text-center text-sm font-medium text-ink transition-colors duration-150 hover:border-forest hover:text-forest sm:shrink-0"
               >
                 {homeData.news.instagramCtaLabel}
               </a>
