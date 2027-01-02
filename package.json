@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "staff": "node scripts/manage-staff.mjs",
-    "kegiatan": "node scripts/manage-kegiatan.mjs"
+    "kegiatan": "node scripts/manage-kegiatan.mjs",
+    "prestasi": "node scripts/manage-prestasi.mjs",
+    "og": "node scripts/generate-og-image.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

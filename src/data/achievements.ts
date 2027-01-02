@@ -1,3 +1,5 @@
+import prestasiItems from "./prestasi.json";
+
 export type AchievementCategory =
   | "Semua"
   | "Akademik"
@@ -12,6 +14,9 @@ export interface AchievementItem {
   year: string;
   description: string;
   imageSrc: string;
+  images?: string[];
+  videoSrc?: string;
+  videos?: string[];
   imageAlt: string;
 }
 
@@ -49,74 +54,7 @@ export const achievementsData = {
     headline: "Daftar Prestasi & Jejak Siswa",
     subheadline:
       "Rekam jejak pembinaan akademik, keagamaan, serta pengembangan minat dan bakat siswa di dalam maupun luar sekolah.",
-    items: [
-      {
-        id: "tka-sekolah",
-        category: "Akademik",
-        title: "Peraih Nilai TKA Terbaik Tingkat Sekolah",
-        level: "[ISI: Tingkat]",
-        year: "[ISI: Tahun Ajaran]",
-        description:
-          "[ISI: Nama Siswa] meraih nilai tertinggi pada evaluasi TKA setelah mengikuti program pendampingan belajar rutin bersama guru mata pelajaran.",
-        imageSrc: "/images/kegiatan-bersama-2.jpeg",
-        imageAlt: "Capaian akademik nilai TKA terbaik SMAS Mamiyai",
-      },
-      {
-        id: "akademik-lanjutan",
-        category: "Akademik",
-        title: "[ISI: Nama Capaian Akademik / Olimpiade / Kelulusan PTN]",
-        level: "[ISI: Tingkat]",
-        year: "[ISI: Tahun]",
-        description:
-          "[ISI: 1 kalimat deskripsi capaian akademik nyata yang diraih siswa SMAS Mamiyai.]",
-        imageSrc: "/images/kegiatan-bersama-1.jpeg",
-        imageAlt: "Kegiatan belajar siswa SMAS Mamiyai Al Ittihadiyah",
-      },
-      {
-        id: "keagamaan-tahfidz",
-        category: "Keagamaan & Karakter",
-        title: "[ISI: Nama Kegiatan/Capaian Keagamaan, misal Tahfidz / MTQ]",
-        level: "[ISI: Tingkat]",
-        year: "[ISI: Tahun]",
-        description:
-          "[ISI: 1 kalimat deskripsi capaian siswa dalam kegiatan pembinaan keagamaan atau tahfidz.]",
-        imageSrc: "/images/kegiatan-bersama-3.jpeg",
-        imageAlt: "Pembinaan keagamaan dan karakter siswa SMAS Mamiyai",
-      },
-      {
-        id: "keagamaan-osis",
-        category: "Keagamaan & Karakter",
-        title: "[ISI: Nama Kegiatan Karakter / OSIS Sekolah]",
-        level: "[ISI: Tingkat]",
-        year: "[ISI: Tahun]",
-        description:
-          "[ISI: 1 kalimat deskripsi peran aktif siswa dalam kegiatan keagamaan atau sosial sekolah.]",
-        imageSrc: "/images/hero-sekolah.jpeg",
-        imageAlt: "Kegiatan pembinaan karakter siswa di lingkungan sekolah",
-      },
-      {
-        id: "minat-futsal",
-        category: "Minat & Bakat",
-        title: "[ISI: Nama Capaian Ekskul Olahraga / Futsal]",
-        level: "[ISI: Tingkat]",
-        year: "[ISI: Tahun]",
-        description:
-          "[ISI: 1 kalimat deskripsi capaian tim atau siswa dalam lomba maupun kegiatan antarsekolah.]",
-        imageSrc: "/images/ekskul-futsal-1.jpeg",
-        imageAlt: "Tim Futsal SMAS Mamiyai Al Ittihadiyah",
-      },
-      {
-        id: "minat-seni-pramuka",
-        category: "Minat & Bakat",
-        title: "[ISI: Nama Capaian Seni, Tari, Drama, atau Pramuka]",
-        level: "[ISI: Tingkat]",
-        year: "[ISI: Tahun]",
-        description:
-          "[ISI: 1 kalimat deskripsi penampilan atau capaian siswa di bidang seni, budaya, atau kepanduan.]",
-        imageSrc: "/images/ekskul-tari-3.jpeg",
-        imageAlt: "Penampilan seni dan budaya siswa SMAS Mamiyai",
-      },
-    ] as AchievementItem[],
+    items: prestasiItems as AchievementItem[],
   },
   // Antislop R-18: kosongkan array sampai kutipan asli dari siswa/alumni dikonfirmasi.
   // Section Kata Siswa & Alumni otomatis tidak ditampilkan selama array ini kosong.

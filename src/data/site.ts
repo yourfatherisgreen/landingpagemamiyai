@@ -71,13 +71,14 @@ export const siteConfig = {
     { label: "Ekstrakurikuler", href: "/ekstrakurikuler" },
     { label: "Pendidik", href: "/struktur-organisasi" },
     { label: "Prestasi", href: "/prestasi" },
-    { label: "Info SPMB", href: "/#spmb" },
+    { label: "Kegiatan", href: "/kegiatan" },
   ] as NavItem[],
   footer: {
     description:
       "SMAS Mamiyai Al Ittihadiyah Medan adalah sekolah menengah atas swasta di bawah naungan Al Ittihadiyah yang memadukan pembelajaran akademik dengan pembinaan akhlak Islami. Kami mendampingi siswa belajar dengan tertib, dekat dengan guru, dan aktif dalam kegiatan sekolah sehari-hari.",
     quickLinks: [
       { label: "Beranda", href: "/" },
+      { label: "Kabar & Kegiatan", href: "/kegiatan" },
       { label: "Ekstrakurikuler", href: "/ekstrakurikuler" },
       { label: "Pimpinan & Tenaga Pendidik", href: "/struktur-organisasi" },
       { label: "Prestasi & Jejak Siswa", href: "/prestasi" },

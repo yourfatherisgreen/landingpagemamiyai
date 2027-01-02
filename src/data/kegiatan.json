@@ -1,27 +1,265 @@
 [
   {
-    "id": "tka-terbaik",
+    "id": "pengecekan-dpus-pengawas-2026",
     "category": "Akademik",
-    "date": "[ISI: Tanggal Publikasi]",
-    "title": "Apresiasi Peraih Nilai TKA Terbaik SMAS Mamiyai Al Ittihadiyah",
-    "summary": "Sekolah memberikan apresiasi kepada siswa yang meraih nilai Tes Kemampuan Akademik (TKA) terbaik pada tahun ajaran berjalan. Capaian ini lahir dari latihan rutin di kelas serta pendampingan langsung dari guru mata pelajaran.",
-    "imageSrc": "/images/kegiatan-bersama-2.jpeg",
+    "date": "17 Desember 2026",
+    "title": "Pengecekan DPUS oleh Pengawas Sekolah",
+    "summary": "Pengawas sekolah melakukan kunjungan ke SMAS Mamiyai Al Ittihadiyah untuk melakukan pengecekan Daftar Peserta Ujian Sekolah (DPUS) serta kelengkapan administrasi akademik. Verifikasi berlangsung tertib bersama pimpinan sekolah dan staf tata usaha.",
+    "imageSrc": "/images/kegiatan/pengecekan-dpus-pengawas-2026-1.jpeg",
     "images": [
-      "/images/kegiatan-bersama-2.jpeg"
+      "/images/kegiatan/pengecekan-dpus-pengawas-2026-1.jpeg",
+      "/images/kegiatan/pengecekan-dpus-pengawas-2026-2.jpeg"
     ],
-    "imageAlt": "Kegiatan apresiasi akademik siswa SMAS Mamiyai Al Ittihadiyah",
-    "href": "/prestasi#highlight-tka",
+    "imageAlt": "Dokumentasi Pengecekan DPUS oleh Pengawas Sekolah",
+    "href": "/struktur-organisasi",
+    "linkLabel": "Lihat pimpinan & guru"
+  },
+  {
+    "id": "pelatihan-kompetensi-digital-guru-2026",
+    "category": "Akademik",
+    "date": "17 Desember 2026",
+    "title": "Pelatihan Kompetensi Digital Guru",
+    "summary": "Dewan guru SMAS Mamiyai Al Ittihadiyah mengikuti pelatihan peningkatan kompetensi digital untuk mendukung penyusunan materi ajar dan evaluasi pembelajaran di kelas. Langkah ini menjadi bagian dari peningkatan profesionalisme pendidik.",
+    "imageSrc": "/images/kegiatan/pelatihan-kompetensi-digital-guru-2026-1.jpeg",
+    "images": [
+      "/images/kegiatan/pelatihan-kompetensi-digital-guru-2026-1.jpeg",
+      "/images/kegiatan/pelatihan-kompetensi-digital-guru-2026-2.jpeg"
+    ],
+    "imageAlt": "Dokumentasi Pelatihan Kompetensi Digital Guru",
+    "href": "/struktur-organisasi",
+    "linkLabel": "Lihat pimpinan & guru"
+  },
+  {
+    "id": "kerja-bakti-sekolah-2026",
+    "category": "Kegiatan Sekolah",
+    "date": "3 Oktober 2026",
+    "title": "Kerja Bakti dan Kebersihan Lingkungan Sekolah",
+    "summary": "Siswa bersama guru melaksanakan kerja bakti membersihkan ruang kelas, halaman, dan lingkungan sekitar SMAS Mamiyai Al Ittihadiyah. Kegiatan ini menumbuhkan rasa tanggung jawab bersama agar suasana belajar tetap bersih dan nyaman.",
+    "imageSrc": "/images/kegiatan/kerja-bakti-sekolah-2026-1.jpeg",
+    "images": [
+      "/images/kegiatan/kerja-bakti-sekolah-2026-1.jpeg",
+      "/images/kegiatan/kerja-bakti-sekolah-2026-2.jpeg",
+      "/images/kegiatan/kerja-bakti-sekolah-2026-3.jpeg"
+    ],
+    "imageAlt": "Dokumentasi Kerja Bakti dan Kebersihan Lingkungan Sekolah",
+    "href": "/ekstrakurikuler",
+    "linkLabel": "Lihat kegiatan siswa"
+  },
+  {
+    "id": "hari-guru-nasional-2026",
+    "category": "Kegiatan Sekolah",
+    "date": "25 November 2026",
+    "title": "Upacara dan Peringatan Hari Guru Nasional 2026",
+    "summary": "Siswa dan seluruh civitas SMAS Mamiyai Al Ittihadiyah melaksanakan upacara serta peringatan Hari Guru Nasional sebagai bentuk penghormatan atas dedikasi para pendidik. Momen kebersamaan ini mempererat hubungan hangat antara guru dan siswa.",
+    "imageSrc": "/images/kegiatan/hari-guru-nasional-2026-1.jpeg",
+    "images": [
+      "/images/kegiatan/hari-guru-nasional-2026-1.jpeg",
+      "/images/kegiatan/hari-guru-nasional-2026-2.jpeg",
+      "/images/kegiatan/hari-guru-nasional-2026-3.jpeg",
+      "/images/kegiatan/hari-guru-nasional-2026-4.jpeg",
+      "/images/kegiatan/hari-guru-nasional-2026-5.jpeg"
+    ],
+    "videoSrc": "/videos/kegiatan/hari-guru-nasional-2026-video-1.mp4",
+    "videos": [
+      "/videos/kegiatan/hari-guru-nasional-2026-video-1.mp4"
+    ],
+    "imageAlt": "Dokumentasi Upacara dan Peringatan Hari Guru Nasional 2026",
+    "href": "/struktur-organisasi",
+    "linkLabel": "Lihat pimpinan & guru"
+  },
+  {
+    "id": "ekskul-expo-hari-pahlawan-2026",
+    "category": "Ekstrakurikuler",
+    "date": "10 November 2026",
+    "title": "Ekskul Expo Day dan Peringatan Hari Pahlawan",
+    "summary": "Bertepatan dengan Hari Pahlawan, siswa SMAS Mamiyai Al Ittihadiyah menampilkan berbagai unjuk bakat ekstrakurikuler pada ajang Ekskul Expo Day. Kegiatan ini menjadi wadah kreativitas sekaligus memupuk semangat kepahlawanan dan kerja sama siswa.",
+    "imageSrc": "/images/kegiatan/ekskul-expo-hari-pahlawan-2026-1.jpeg",
+    "images": [
+      "/images/kegiatan/ekskul-expo-hari-pahlawan-2026-1.jpeg"
+    ],
+    "videoSrc": "/videos/kegiatan/ekskul-expo-hari-pahlawan-2026-video-1.mp4",
+    "videos": [
+      "/videos/kegiatan/ekskul-expo-hari-pahlawan-2026-video-1.mp4",
+      "/videos/kegiatan/ekskul-expo-hari-pahlawan-2026-video-2.mp4"
+    ],
+    "imageAlt": "Dokumentasi Ekskul Expo Day dan Peringatan Hari Pahlawan",
+    "href": "/ekstrakurikuler",
+    "linkLabel": "Lihat kegiatan siswa"
+  },
+  {
+    "id": "supervisi-guru-bidang-studi-2026",
+    "category": "Akademik",
+    "date": "22 Oktober 2026",
+    "title": "Supervisi Guru Bidang Studi di Kelas",
+    "summary": "Pimpinan sekolah melaksanakan supervisi pembelajaran terhadap guru bidang studi di kelas. Kegiatan ini bertujuan menjaga mutu pengajaran, kedisiplinan belajar, dan pendampingan siswa agar semakin terarah.",
+    "imageSrc": "/images/kegiatan/supervisi-guru-bidang-studi-2026-1.jpeg",
+    "images": [
+      "/images/kegiatan/supervisi-guru-bidang-studi-2026-1.jpeg",
+      "/images/kegiatan/supervisi-guru-bidang-studi-2026-2.jpeg",
+      "/images/kegiatan/supervisi-guru-bidang-studi-2026-3.jpeg"
+    ],
+    "imageAlt": "Dokumentasi Supervisi Guru Bidang Studi di Kelas",
+    "href": "/struktur-organisasi",
+    "linkLabel": "Lihat pimpinan & guru"
+  },
+  {
+    "id": "pelaksanaan-tka-2026",
+    "category": "Akademik",
+    "date": "14 Oktober 2026",
+    "title": "Pelaksanaan Tes Kemampuan Akademik (TKA) 2026",
+    "summary": "Siswa SMAS Mamiyai Al Ittihadiyah mengikuti pelaksanaan Tes Kemampuan Akademik (TKA) di ruang ujian sekolah dengan tertib. Evaluasi ini menjadi bagian dari pemetaan kemampuan akademik dan persiapan melanjutkan pendidikan.",
+    "imageSrc": "/images/kegiatan/pelaksanaan-tka-2026-1.jpeg",
+    "images": [
+      "/images/kegiatan/pelaksanaan-tka-2026-1.jpeg",
+      "/images/kegiatan/pelaksanaan-tka-2026-2.jpeg",
+      "/images/kegiatan/pelaksanaan-tka-2026-3.jpeg"
+    ],
+    "imageAlt": "Dokumentasi Pelaksanaan Tes Kemampuan Akademik (TKA) 2026",
+    "href": "/prestasi",
     "linkLabel": "Lihat catatan prestasi"
+  },
+  {
+    "id": "senam-pagi-bersama-2026",
+    "category": "Kegiatan Sekolah",
+    "date": "11 September 2026",
+    "title": "Kegiatan Senam Pagi Bersama di Lapangan Sekolah",
+    "summary": "Siswa dan guru mengikuti senam pagi bersama di lapangan SMAS Mamiyai Al Ittihadiyah sebelum memulai kegiatan belajar. Aktivitas rutin ini menjaga kebugaran jasmani sekaligus membangun semangat belajar di sekolah.",
+    "imageSrc": "/images/hero-sekolah.jpeg",
+    "images": [
+      "/images/hero-sekolah.jpeg"
+    ],
+    "videoSrc": "/videos/kegiatan/senam-pagi-bersama-2026-video-1.mp4",
+    "videos": [
+      "/videos/kegiatan/senam-pagi-bersama-2026-video-1.mp4"
+    ],
+    "imageAlt": "Dokumentasi Kegiatan Senam Pagi Bersama di Lapangan Sekolah",
+    "href": "/ekstrakurikuler",
+    "linkLabel": "Lihat kegiatan siswa"
+  },
+  {
+    "id": "peringatan-maulid-nabi-2026",
+    "category": "Keagamaan & Karakter",
+    "date": "2 September 2026",
+    "title": "Peringatan Maulid Nabi Muhammad SAW 1448 H",
+    "summary": "Keluarga besar SMAS Mamiyai Al Ittihadiyah menggelar peringatan Maulid Nabi Muhammad SAW bersama siswa dan guru. Kegiatan diisi dengan pembacaan shalawat dan tausiyah untuk meneladani akhlak Rasulullah dalam kehidupan sehari-hari.",
+    "imageSrc": "/images/hero-sekolah.jpeg",
+    "images": [
+      "/images/hero-sekolah.jpeg"
+    ],
+    "videoSrc": "/videos/kegiatan/peringatan-maulid-nabi-2026-video-1.mp4",
+    "videos": [
+      "/videos/kegiatan/peringatan-maulid-nabi-2026-video-1.mp4"
+    ],
+    "imageAlt": "Dokumentasi Peringatan Maulid Nabi Muhammad SAW 1448 H",
+    "href": "/ekstrakurikuler",
+    "linkLabel": "Lihat kegiatan siswa"
+  },
+  {
+    "id": "perayaan-17-agustus-2026",
+    "category": "Kegiatan Sekolah",
+    "date": "17 Agustus 2026",
+    "title": "Perayaan HUT ke-81 Kemerdekaan RI di SMAS Mamiyai",
+    "summary": "Siswa dan dewan guru SMAS Mamiyai Al Ittihadiyah memperingati Hari Kemerdekaan Republik Indonesia dengan rangkaian upacara dan lomba kebersamaan di lingkungan sekolah. Suasana berlangsung meriah dan melatih kekompakan antarkelas.",
+    "imageSrc": "/images/hero-sekolah.jpeg",
+    "images": [
+      "/images/hero-sekolah.jpeg"
+    ],
+    "videoSrc": "/videos/kegiatan/perayaan-17-agustus-2026-video-1.mp4",
+    "videos": [
+      "/videos/kegiatan/perayaan-17-agustus-2026-video-1.mp4",
+      "/videos/kegiatan/perayaan-17-agustus-2026-video-2.mp4",
+      "/videos/kegiatan/perayaan-17-agustus-2026-video-3.mp4"
+    ],
+    "imageAlt": "Dokumentasi Perayaan HUT ke-81 Kemerdekaan RI di SMAS Mamiyai",
+    "href": "/ekstrakurikuler",
+    "linkLabel": "Lihat kegiatan siswa"
+  },
+  {
+    "id": "sosialisasi-snbp-2026",
+    "category": "Akademik",
+    "date": "12 Februari 2026",
+    "title": "Siswa-siswi SMAS Mamiyai Al Ittihadiyah lulus PTN melalui jalur SNPB 2026",
+    "summary": "Pengumuman kelulusan SNPB 2026 dan daftar siswa/i yang berhasil lulus PTN",
+    "imageSrc": "/images/hero-sekolah.jpeg",
+    "images": [
+      "/images/hero-sekolah.jpeg"
+    ],
+    "videoSrc": "/videos/kegiatan/sosialisasi-snbp-2026-video-1.mp4",
+    "videos": [
+      "/videos/kegiatan/sosialisasi-snbp-2026-video-1.mp4"
+    ],
+    "imageAlt": "Dokumentasi Sosialisasi dan Pendampingan Pendaftaran SNBP 2026",
+    "href": "/prestasi",
+    "linkLabel": "Lihat catatan prestasi"
+  },
+  {
+    "id": "pemeriksaan-kesehatan-oleh-puskesmas-sukaramai",
+    "category": "Kegiatan Sekolah",
+    "date": "18 September 2026",
+    "title": "Pemeriksaan kesehatan oleh Puskesmas Sukaramai",
+    "summary": "Para guru dan siswa melakukan pemeriksaan kesehatan oleh Puskesmas Sukaramai",
+    "imageSrc": "/images/hero-sekolah.jpeg",
+    "images": [
+      "/images/hero-sekolah.jpeg"
+    ],
+    "videoSrc": "/videos/kegiatan/pemeriksaan-kesehatan-oleh-puskesmas-sukaramai-video-1.mp4",
+    "videos": [
+      "/videos/kegiatan/pemeriksaan-kesehatan-oleh-puskesmas-sukaramai-video-1.mp4"
+    ],
+    "imageAlt": "Dokumentasi Pemeriksaan kesehatan oleh Puskesmas Sukaramai",
+    "href": "/ekstrakurikuler",
+    "linkLabel": "Lihat kegiatan siswa"
+  },
+  {
+    "id": "membaca-yasin-di-pagi-hari-setiap-hari-jumat",
+    "category": "Keagamaan & Karakter",
+    "date": "Setiap Jumat",
+    "title": "Membaca yasin di pagi hari setiap hari jumat",
+    "summary": "SIswa/i kelas X Smas Mamiyai Al Itthihadiyah rutin membaca yasin di mushola sekolah setiap hari Jumat",
+    "imageSrc": "/images/hero-sekolah.jpeg",
+    "images": [
+      "/images/hero-sekolah.jpeg"
+    ],
+    "videoSrc": "/videos/kegiatan/membaca-yasin-di-pagi-hari-setiap-hari-jumat-video-1.mp4",
+    "videos": [
+      "/videos/kegiatan/membaca-yasin-di-pagi-hari-setiap-hari-jumat-video-1.mp4"
+    ],
+    "imageAlt": "Dokumentasi Membaca yasin di pagi hari setiap hari jumat",
+    "href": "/ekstrakurikuler",
+    "linkLabel": "Lihat kegiatan siswa"
+  },
+  {
+    "id": "pengajian-rutin-setiap-hari-jumat",
+    "category": "Keagamaan & Karakter",
+    "date": "Setiap Jumat",
+    "title": "Pengajian rutin setiap hari jumat",
+    "summary": "Siswa/i Smas Mamiyai Al Itthihadiyah rutin melaksanakan pengajian di lapangan sekolah setiap hari Jumat untuk mengambangkan pendidikan karakter siswa/i.",
+    "imageSrc": "/images/hero-sekolah.jpeg",
+    "images": [
+      "/images/hero-sekolah.jpeg"
+    ],
+    "videoSrc": "/videos/kegiatan/pengajian-rutin-setiap-hari-jumat-video-1.mp4",
+    "videos": [
+      "/videos/kegiatan/pengajian-rutin-setiap-hari-jumat-video-1.mp4"
+    ],
+    "imageAlt": "Dokumentasi Pengajian rutin setiap hari jumat",
+    "href": "/ekstrakurikuler",
+    "linkLabel": "Lihat kegiatan siswa"
   },
   {
     "id": "mpls-ibadah",
     "category": "Kegiatan Sekolah",
-    "date": "[ISI: Tanggal Publikasi]",
+    "date": "26 Juli 2026",
     "title": "Pengenalan Lingkungan Sekolah (MPLS) dan Pembiasaan Ibadah Siswa Baru",
     "summary": "Siswa baru mengikuti rangkaian MPLS untuk mengenal guru, tata tertib sekolah, serta pilihan ekstrakurikuler yang tersedia. Kegiatan diisi dengan pembinaan karakter Islami dan pengenalan budaya belajar di SMAS Mamiyai.",
-    "imageSrc": "/images/kegiatan-bersama-3.jpeg",
+    "imageSrc": "/images/kegiatan/mpls-ibadah-1.png",
     "images": [
-      "/images/kegiatan-bersama-3.jpeg"
+      "/images/kegiatan/mpls-ibadah-1.png"
+    ],
+    "videoSrc": "/videos/kegiatan/mpls-ibadah-video-1.mp4",
+    "videos": [
+      "/videos/kegiatan/mpls-ibadah-video-1.mp4",
+      "/videos/kegiatan/mpls-ibadah-video-2.mp4"
     ],
     "imageAlt": "Kegiatan pengenalan lingkungan sekolah dan kebersamaan siswa SMAS Mamiyai",
     "href": "/ekstrakurikuler",
@@ -33,11 +271,11 @@
     "date": "27 Desember 2026",
     "title": "Pendaftaran Siswa Baru Gelombang 1 T.A. 2027/2028 Resmi Dibuka",
     "summary": "Orang tua dan calon siswa kelas X kini sudah dapat mendaftar melalui formulir online maupun langsung di sekolah. Sepuluh pendaftar pertama pada Gelombang 1 berhak mendapatkan promo bebas SPP selama 1 bulan.",
-    "imageSrc": "/images/hero-sekolah.jpeg",
+    "imageSrc": "/images/kegiatan/spmb-gelombang-1-1.png",
     "images": [
-      "/images/hero-sekolah.jpeg"
+      "/images/kegiatan/spmb-gelombang-1-1.png"
     ],
-    "imageAlt": "Halaman depan SMAS Mamiyai Al Ittihadiyah Medan",
+    "imageAlt": "Banner SPMB Smas Mamiyai 2027",
     "href": "/#spmb",
     "linkLabel": "Lihat alur pendaftaran"
   }

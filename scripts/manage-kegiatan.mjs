@@ -13,6 +13,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const DATA_FILE = path.join(ROOT_DIR, "src", "data", "kegiatan.json");
 const PUBLIC_DIR = path.join(ROOT_DIR, "public");
 const KEGIATAN_PHOTO_DIR = path.join(PUBLIC_DIR, "images", "kegiatan");
+const KEGIATAN_VIDEO_DIR = path.join(PUBLIC_DIR, "videos", "kegiatan");
 
 const DEFAULT_FALLBACK_PHOTO = "/images/hero-sekolah.jpeg";
 
@@ -33,6 +34,7 @@ const LINK_PRESETS = [
 ];
 
 const ALLOWED_IMAGE_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
+const ALLOWED_VIDEO_EXTS = new Set([".mp4", ".webm", ".mov", ".m4v", ".ogg"]);
 
 const MONTHS_ID = [
   "Januari",
@@ -122,6 +124,13 @@ function getItemPhotos(item) {
   return item.imageSrc ? [item.imageSrc] : [];
 }
 
+function getItemVideos(item) {
+  if (Array.isArray(item.videos) && item.videos.length > 0) {
+    return item.videos;
+  }
+  return item.videoSrc ? [item.videoSrc] : [];
+}
+
 async function processPhoto(photoInput, itemId, photoNumber) {
   const cleaned = cleanUserPath(photoInput);
   if (!cleaned) return null;
@@ -163,6 +172,69 @@ async function processPhoto(photoInput, itemId, photoNumber) {
   }
 
   return `/images/kegiatan/${targetFileName}`;
+}
+
+async function processVideo(videoInput, itemId, videoNumber) {
+  const cleaned = cleanUserPath(videoInput);
+  if (!cleaned) return null;
+
+  if (cleaned.startsWith("/videos/")) {
+    const existingPublicFile = path.join(PUBLIC_DIR, cleaned.slice(1));
+    if (!(await fileExists(existingPublicFile))) {
+      throw new Error(
+        `File video tidak ditemukan di public: ${existingPublicFile}`
+      );
+    }
+    const ext = path.extname(existingPublicFile).toLowerCase();
+    if (!ALLOWED_VIDEO_EXTS.has(ext)) {
+      throw new Error(
+        `Ekstensi video tidak didukung (${ext}). Gunakan: ${[...ALLOWED_VIDEO_EXTS].join(", ")}`
+      );
+    }
+    return cleaned;
+  }
+
+  const resolvedSource = path.resolve(cleaned);
+  if (!(await fileExists(resolvedSource))) {
+    throw new Error(`File video tidak ditemukan: ${resolvedSource}`);
+  }
+
+  const ext = path.extname(resolvedSource).toLowerCase();
+  if (!ALLOWED_VIDEO_EXTS.has(ext)) {
+    throw new Error(
+      `Ekstensi video tidak didukung (${ext}). Gunakan: ${[...ALLOWED_VIDEO_EXTS].join(", ")}`
+    );
+  }
+
+  await fs.mkdir(KEGIATAN_VIDEO_DIR, { recursive: true });
+  const targetFileName = `${itemId}-video-${videoNumber}${ext}`;
+  const targetPath = path.join(KEGIATAN_VIDEO_DIR, targetFileName);
+
+  if (path.resolve(resolvedSource).toLowerCase() !== targetPath.toLowerCase()) {
+    await fs.copyFile(resolvedSource, targetPath);
+  }
+
+  return `/videos/kegiatan/${targetFileName}`;
+}
+
+async function maybeDeleteManagedVideos(videoList, allRemainingItems) {
+  const usedElsewhere = new Set(
+    allRemainingItems.flatMap((item) => getItemVideos(item))
+  );
+  const deleted = [];
+
+  for (const videoSrc of videoList) {
+    if (!videoSrc || !videoSrc.startsWith("/videos/kegiatan/")) continue;
+    if (usedElsewhere.has(videoSrc)) continue;
+
+    const targetPath = path.join(PUBLIC_DIR, videoSrc.slice(1));
+    if (await fileExists(targetPath)) {
+      await fs.unlink(targetPath);
+      deleted.push(videoSrc);
+    }
+  }
+
+  return deleted;
 }
 
 async function maybeDeleteManagedPhotos(photoList, allRemainingItems) {
@@ -212,9 +284,12 @@ function printItems(items, filterCategory = null) {
 
   filtered.forEach((item, idx) => {
     const photos = getItemPhotos(item);
+    const videos = getItemVideos(item);
+    const videoInfo =
+      videos.length > 0 ? ` | Video: ${videos.length} (${videos.join(", ")})` : "";
     console.log(
       `  ${idx + 1}. [${item.id}] ${item.title}\n` +
-        `     Kategori: ${item.category} | Tanggal: ${item.date} | Foto: ${photos.length} (${photos.join(", ")})\n` +
+        `     Kategori: ${item.category} | Tanggal: ${item.date} | Foto: ${photos.length} (${photos.join(", ")})${videoInfo}\n` +
         `     Link: ${item.href} ("${item.linkLabel}")`
     );
   });
@@ -223,16 +298,17 @@ function printItems(items, filterCategory = null) {
 function parseCliArgs(argv) {
   const args = argv.slice(2);
   if (args.length === 0) {
-    return { command: "interactive", flags: {}, photos: [] };
+    return { command: "interactive", flags: {}, photos: [], videos: [] };
   }
 
   if (args[0] === "-h" || args[0] === "--help" || args[0] === "help") {
-    return { command: "help", flags: {}, photos: [] };
+    return { command: "help", flags: {}, photos: [], videos: [] };
   }
 
   const command = args[0];
   const flags = {};
   const photos = [];
+  const videos = [];
 
   for (let i = 1; i < args.length; i += 1) {
     const token = args[i];
@@ -250,6 +326,14 @@ function parseCliArgs(argv) {
             .map((p) => p.trim())
             .filter(Boolean)
             .forEach((p) => photos.push(p));
+        } else if (key === "video") {
+          videos.push(next);
+        } else if (key === "videos") {
+          next
+            .split(",")
+            .map((v) => v.trim())
+            .filter(Boolean)
+            .forEach((v) => videos.push(v));
         } else {
           flags[key] = next;
         }
@@ -258,7 +342,7 @@ function parseCliArgs(argv) {
     }
   }
 
-  return { command, flags, photos };
+  return { command, flags, photos, videos };
 }
 
 function printHelp() {
@@ -278,6 +362,8 @@ Mode Perintah Langsung (CLI):
     [--date "30 Desember 2026"] \\
     [--photo "<foto-1.jpg>" --photo "<foto-2.jpg>"] \\
     [--photos "<foto-1.jpg>,<foto-2.jpg>"] \\
+    [--video "<video-1.mp4>" --video "<video-2.mp4>"] \\
+    [--videos "<video-1.mp4>,<video-2.mp4>"] \\
     [--alt "<Keterangan foto>"] \\
     [--href "/ekstrakurikuler"] \\
     [--link-label "Lihat kegiatan siswa"] \\
@@ -295,7 +381,7 @@ Catatan Foto:
 `);
 }
 
-async function runCliAdd(flags, rawPhotos) {
+async function runCliAdd(flags, rawPhotos, rawVideos = []) {
   const category = matchCategory(flags.category);
   if (!category) {
     throw new Error(
@@ -324,6 +410,12 @@ async function runCliAdd(flags, rawPhotos) {
     savedPhotos.push(DEFAULT_FALLBACK_PHOTO);
   }
 
+  const savedVideos = [];
+  for (let i = 0; i < rawVideos.length; i += 1) {
+    const processed = await processVideo(rawVideos[i], id, i + 1);
+    if (processed) savedVideos.push(processed);
+  }
+
   const href = flags.href ? String(flags.href).trim() : "/ekstrakurikuler";
   const matchedPreset = LINK_PRESETS.find((p) => p.href === href);
   const linkLabel = flags["link-label"]
@@ -342,6 +434,9 @@ async function runCliAdd(flags, rawPhotos) {
     summary,
     imageSrc: savedPhotos[0],
     images: savedPhotos,
+    ...(savedVideos.length > 0
+      ? { videoSrc: savedVideos[0], videos: savedVideos }
+      : {}),
     imageAlt,
     href,
     linkLabel,
@@ -368,13 +463,18 @@ async function runCliRemove(flags) {
   await saveItems(items);
 
   let deletedPhotos = [];
+  let deletedVideos = [];
   if (flags["delete-photos"] || flags["delete-photo"]) {
     deletedPhotos = await maybeDeleteManagedPhotos(getItemPhotos(removed), items);
+    deletedVideos = await maybeDeleteManagedVideos(getItemVideos(removed), items);
   }
 
   console.log(`\nBerhasil menghapus: [${removed.id}] ${removed.title}`);
   if (deletedPhotos.length > 0) {
     console.log(`Foto ikut dihapus: ${deletedPhotos.map((p) => `public${p}`).join(", ")}`);
+  }
+  if (deletedVideos.length > 0) {
+    console.log(`Video ikut dihapus: ${deletedVideos.map((v) => `public${v}`).join(", ")}`);
   }
 }
 
@@ -447,6 +547,46 @@ async function promptPhotos(rl, itemId, existingPhotos = []) {
   return result;
 }
 
+async function promptVideos(rl, itemId, existingVideos = []) {
+  const result = [...existingVideos];
+
+  if (existingVideos.length > 0) {
+    console.log(`\nVideo saat ini (${existingVideos.length}):`);
+    existingVideos.forEach((src, i) => console.log(`  ${i + 1}. ${src}`));
+    console.log("Pilihan video:");
+    console.log("  1. Pertahankan video yang ada");
+    console.log("  2. Tambah video baru ke daftar yang ada");
+    console.log("  3. Ganti / hapus semua video");
+    const mode = (await rl.question("Pilihan (1/2/3) [Enter = 1]: ")).trim();
+    if (!mode || mode === "1") return result;
+    if (mode === "3") result.length = 0;
+  } else {
+    console.log(
+      "\nMasukkan video kegiatan (opsional, format .mp4/.webm/.mov — drag & drop file satu per satu, tekan Enter kosong jika tidak ada):"
+    );
+  }
+
+  let nextNumber = result.length + 1;
+  while (true) {
+    const raw = await rl.question(`Video #${nextNumber} (Enter untuk selesai): `);
+    const trimmed = raw.trim();
+    if (!trimmed) break;
+
+    try {
+      const saved = await processVideo(trimmed, itemId, nextNumber);
+      if (saved) {
+        result.push(saved);
+        console.log(`  -> Video #${nextNumber} tersimpan: ${saved}`);
+        nextNumber += 1;
+      }
+    } catch (err) {
+      console.log(`  -> Gagal memproses video: ${err.message}`);
+    }
+  }
+
+  return result;
+}
+
 async function promptLink(rl, currentHref = null, currentLabel = null) {
   console.log("\nPilih halaman tujuan tautan:");
   LINK_PRESETS.forEach((preset, idx) => {
@@ -504,6 +644,7 @@ async function interactiveAdd(rl) {
     : suggestedId;
 
   const photos = await promptPhotos(rl, id);
+  const videos = await promptVideos(rl, id);
 
   const defaultAlt = `Dokumentasi ${title}`;
   const altInput = (
@@ -521,6 +662,7 @@ async function interactiveAdd(rl) {
     summary,
     imageSrc: photos[0],
     images: photos,
+    ...(videos.length > 0 ? { videoSrc: videos[0], videos } : {}),
     imageAlt,
     href,
     linkLabel,
@@ -569,6 +711,9 @@ async function interactiveEdit(rl) {
   const oldPhotos = getItemPhotos(current);
   const newPhotos = await promptPhotos(rl, current.id, oldPhotos);
 
+  const oldVideos = getItemVideos(current);
+  const newVideos = await promptVideos(rl, current.id, oldVideos);
+
   const imageAlt =
     (await rl.question(`Keterangan foto [${current.imageAlt}]: `)).trim() ||
     current.imageAlt;
@@ -583,6 +728,7 @@ async function interactiveEdit(rl) {
     summary,
     imageSrc: newPhotos[0],
     images: newPhotos,
+    ...(newVideos.length > 0 ? { videoSrc: newVideos[0], videos: newVideos } : {}),
     imageAlt,
     href,
     linkLabel,
@@ -594,6 +740,10 @@ async function interactiveEdit(rl) {
   const removedPhotos = oldPhotos.filter((p) => !newPhotos.includes(p));
   if (removedPhotos.length > 0) {
     await maybeDeleteManagedPhotos(removedPhotos, items);
+  }
+  const removedVideos = oldVideos.filter((v) => !newVideos.includes(v));
+  if (removedVideos.length > 0) {
+    await maybeDeleteManagedVideos(removedVideos, items);
   }
 
   console.log(`\nKegiatan [${updated.id}] berhasil diperbarui!`);
@@ -687,7 +837,7 @@ async function runInteractive() {
 }
 
 async function main() {
-  const { command, flags, photos } = parseCliArgs(process.argv);
+  const { command, flags, photos, videos } = parseCliArgs(process.argv);
 
   if (command === "help") {
     printHelp();
@@ -706,7 +856,7 @@ async function main() {
   }
 
   if (command === "add") {
-    await runCliAdd(flags, photos);
+    await runCliAdd(flags, photos, videos);
     return;
   }
 

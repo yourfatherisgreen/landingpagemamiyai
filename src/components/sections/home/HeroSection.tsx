@@ -21,7 +21,7 @@ export function HeroSection() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0A3629] from-25% via-[#0A3629]/88 via-52% to-[#0A3629]/15"
+          className=" md:block absolute inset-0 bg-gradient-to-r from-[#0A3629] from-25% via-[#0A3629]/88 via-52% to-[#0A3629]/15"
         />
         <div
           aria-hidden="true"

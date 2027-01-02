@@ -19,6 +19,8 @@ export interface NewsItem {
   summary: string;
   imageSrc: string;
   images?: string[];
+  videoSrc?: string;
+  videos?: string[];
   imageAlt: string;
   href: string;
   linkLabel: string;
